@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Chapter 17 — Human Interaction Intelligence System – Human Modeling and Intervention Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch18-toolkit-practice.html" rel="next">
+<link href="./ch16-interaction-logs.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16-interaction-logs.html">Part VI — Human Interaction Intelligence</a></li><li class="breadcrumb-item"><a href="./ch17-intelligence-system.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Human Modeling and Intervention Tools</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Modeling Human Interaction</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-theory-to-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — From Theory to Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-evidence-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Evidence, Uncertainty, and Model Updating</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-modeling-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — The Human Interaction Modeling Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Core Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-person-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Person Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-situation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-relation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Diagnostic Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-position-audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-trust-boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-conflict-attraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Conflict and Attraction Diagnostic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Prediction Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-behavior-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-response-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-risk-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Intervention Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-self-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-playbook-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-ethical-intervention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Human Interaction Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-interaction-logs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-intelligence-system.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-toolkit-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-vision-of-an-interaction-intelligence-system" id="toc-the-vision-of-an-interaction-intelligence-system" class="nav-link active" data-scroll-target="#the-vision-of-an-interaction-intelligence-system"><span class="header-section-number">18.1</span> The Vision of an Interaction Intelligence System</a></li>
+  <li><a href="#what-ai-can-and-cannot-do-in-human-modeling" id="toc-what-ai-can-and-cannot-do-in-human-modeling" class="nav-link" data-scroll-target="#what-ai-can-and-cannot-do-in-human-modeling"><span class="header-section-number">18.2</span> What AI Can and Cannot Do in Human Modeling</a>
+  <ul class="collapse">
+  <li><a href="#what-ai-can-do" id="toc-what-ai-can-do" class="nav-link" data-scroll-target="#what-ai-can-do"><span class="header-section-number">18.2.1</span> What AI Can Do</a></li>
+  <li><a href="#what-ai-cannot-do-well" id="toc-what-ai-cannot-do-well" class="nav-link" data-scroll-target="#what-ai-cannot-do-well"><span class="header-section-number">18.2.2</span> What AI Cannot Do (Well)</a></li>
+  </ul></li>
+  <li><a href="#system-components" id="toc-system-components" class="nav-link" data-scroll-target="#system-components"><span class="header-section-number">18.3</span> System Components</a>
+  <ul class="collapse">
+  <li><a href="#model-storage-and-retrieval" id="toc-model-storage-and-retrieval" class="nav-link" data-scroll-target="#model-storage-and-retrieval"><span class="header-section-number">18.3.1</span> Model Storage and Retrieval</a></li>
+  <li><a href="#evidence-tracking-and-calibration" id="toc-evidence-tracking-and-calibration" class="nav-link" data-scroll-target="#evidence-tracking-and-calibration"><span class="header-section-number">18.3.2</span> Evidence Tracking and Calibration</a></li>
+  <li><a href="#prediction-generation" id="toc-prediction-generation" class="nav-link" data-scroll-target="#prediction-generation"><span class="header-section-number">18.3.3</span> Prediction Generation</a></li>
+  <li><a href="#playbook-suggestion" id="toc-playbook-suggestion" class="nav-link" data-scroll-target="#playbook-suggestion"><span class="header-section-number">18.3.4</span> Playbook Suggestion</a></li>
+  <li><a href="#post-interaction-review" id="toc-post-interaction-review" class="nav-link" data-scroll-target="#post-interaction-review"><span class="header-section-number">18.3.5</span> Post-Interaction Review</a></li>
+  </ul></li>
+  <li><a href="#structured-notes-vs.-automated-analysis" id="toc-structured-notes-vs.-automated-analysis" class="nav-link" data-scroll-target="#structured-notes-vs.-automated-analysis"><span class="header-section-number">18.4</span> Structured Notes vs.&nbsp;Automated Analysis</a></li>
+  <li><a href="#human-in-the-loop-the-modeler-remains-responsible" id="toc-human-in-the-loop-the-modeler-remains-responsible" class="nav-link" data-scroll-target="#human-in-the-loop-the-modeler-remains-responsible"><span class="header-section-number">18.5</span> Human-in-the-Loop: The Modeler Remains Responsible</a></li>
+  <li><a href="#practical-implementation-from-spreadsheets-to-custom-software" id="toc-practical-implementation-from-spreadsheets-to-custom-software" class="nav-link" data-scroll-target="#practical-implementation-from-spreadsheets-to-custom-software"><span class="header-section-number">18.6</span> Practical Implementation: From Spreadsheets to Custom Software</a>
+  <ul class="collapse">
+  <li><a href="#level-1-spreadsheet-based" id="toc-level-1-spreadsheet-based" class="nav-link" data-scroll-target="#level-1-spreadsheet-based"><span class="header-section-number">18.6.1</span> Level 1: Spreadsheet-Based</a></li>
+  <li><a href="#level-2-database-backed" id="toc-level-2-database-backed" class="nav-link" data-scroll-target="#level-2-database-backed"><span class="header-section-number">18.6.2</span> Level 2: Database-Backed</a></li>
+  <li><a href="#level-3-custom-application" id="toc-level-3-custom-application" class="nav-link" data-scroll-target="#level-3-custom-application"><span class="header-section-number">18.6.3</span> Level 3: Custom Application</a></li>
+  </ul></li>
+  <li><a href="#privacy-data-security-and-ethical-boundaries" id="toc-privacy-data-security-and-ethical-boundaries" class="nav-link" data-scroll-target="#privacy-data-security-and-ethical-boundaries"><span class="header-section-number">18.7</span> Privacy, Data Security, and Ethical Boundaries</a>
+  <ul class="collapse">
+  <li><a href="#privacy-principles" id="toc-privacy-principles" class="nav-link" data-scroll-target="#privacy-principles"><span class="header-section-number">18.7.1</span> Privacy Principles</a></li>
+  <li><a href="#ethical-boundaries" id="toc-ethical-boundaries" class="nav-link" data-scroll-target="#ethical-boundaries"><span class="header-section-number">18.7.2</span> Ethical Boundaries</a></li>
+  </ul></li>
+  <li><a href="#worked-example-a-structured-note-taking-system-for-interaction-intelligence" id="toc-worked-example-a-structured-note-taking-system-for-interaction-intelligence" class="nav-link" data-scroll-target="#worked-example-a-structured-note-taking-system-for-interaction-intelligence"><span class="header-section-number">18.8</span> Worked Example: A Structured Note-Taking System for Interaction Intelligence</a></li>
+  <li><a href="#the-limits-of-systematization-when-intuition-still-beats-algorithms" id="toc-the-limits-of-systematization-when-intuition-still-beats-algorithms" class="nav-link" data-scroll-target="#the-limits-of-systematization-when-intuition-still-beats-algorithms"><span class="header-section-number">18.9</span> The Limits of Systematization: When Intuition Still Beats Algorithms</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">18.10</span> Chapter Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16-interaction-logs.html">Part VI — Human Interaction Intelligence</a></li><li class="breadcrumb-item"><a href="./ch17-intelligence-system.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>How AI or structured notes can support modeling, prediction, response design, and review.</p>
+</blockquote>
+<section id="the-vision-of-an-interaction-intelligence-system" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="the-vision-of-an-interaction-intelligence-system"><span class="header-section-number">18.1</span> The Vision of an Interaction Intelligence System</h2>
+<p>Throughout this book, we have developed a toolkit for modeling, diagnosing, predicting, and intervening in human interaction. Each chapter has introduced models, templates, and heuristics that, in principle, any thoughtful practitioner can apply. In practice, however, the cognitive load of maintaining multiple models, tracking evidence across dozens of interactions, and systematically updating predictions becomes overwhelming.</p>
+<p>The vision of a Human Interaction Intelligence System is to provide structured support for this cognitive work. Such a system does not replace the modeler’s judgment; it augments it. It handles the storage, retrieval, and basic pattern-matching tasks that computers do well, freeing the human to focus on interpretation, ethical judgment, and creative response design.</p>
+<p>This vision sits at the intersection of several traditions: decision support systems in management science, clinical decision support in healthcare, case-based reasoning in artificial intelligence, and the broader field of augmented intelligence <span class="citation" data-cites="kahneman2011">Kahneman (<a href="references.html#ref-kahneman2011" role="doc-biblioref">2011</a>)</span>. The core insight is that human judgment and machine processing have complementary strengths. The challenge is designing a system that respects the boundaries of each.</p>
+</section>
+<section id="what-ai-can-and-cannot-do-in-human-modeling" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="what-ai-can-and-cannot-do-in-human-modeling"><span class="header-section-number">18.2</span> What AI Can and Cannot Do in Human Modeling</h2>
+<p>Before designing any system, we must be clear about what machine intelligence can and cannot contribute to human interaction modeling.</p>
+<section id="what-ai-can-do" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="what-ai-can-do"><span class="header-section-number">18.2.1</span> What AI Can Do</h3>
+<ul>
+<li><strong>Store and retrieve</strong>: A system can maintain models for dozens or hundreds of individuals, retrieving relevant information on demand.</li>
+<li><strong>Detect simple patterns</strong>: Repetition, correlation, and trend detection across structured data.</li>
+<li><strong>Generate reminders</strong>: Prompt the modeler to update models, review evidence, or consider alternative interpretations.</li>
+<li><strong>Suggest options</strong>: Based on stored playbooks and past cases, suggest possible responses or intervention strategies.</li>
+<li><strong>Track calibration</strong>: Compare predictions against outcomes and flag systematic overconfidence or underconfidence.</li>
+<li><strong>Visualize data</strong>: Present interaction histories, model changes, and pattern trends in accessible formats.</li>
+</ul>
+</section>
+<section id="what-ai-cannot-do-well" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="what-ai-cannot-do-well"><span class="header-section-number">18.2.2</span> What AI Cannot Do (Well)</h3>
+<ul>
+<li><strong>Interpret meaning</strong>: Machines can process symbols but do not understand the lived experience of an interaction.</li>
+<li><strong>Make ethical judgments</strong>: Determining what intervention is morally appropriate requires context-sensitive ethical reasoning.</li>
+<li><strong>Read emotional nuance</strong>: The subtle cues of tone, body language, and relational subtext remain challenging for current systems.</li>
+<li><strong>Exercise creativity</strong>: Designing novel responses to unprecedented situations requires human creativity.</li>
+<li><strong>Take responsibility</strong>: A system can suggest; only a human can decide and be accountable.</li>
+</ul>
+<p>The effective interaction intelligence system keeps humans firmly in the loop. Technology is a support, not a substitute.</p>
+</section>
+</section>
+<section id="system-components" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="system-components"><span class="header-section-number">18.3</span> System Components</h2>
+<p>A comprehensive interaction intelligence system comprises several interconnected components.</p>
+<section id="model-storage-and-retrieval" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="model-storage-and-retrieval"><span class="header-section-number">18.3.1</span> Model Storage and Retrieval</h3>
+<p>The foundation of the system is a structured store for person models, situation models, and relation models. Each model includes: - Core components (desires, fears, identity, patterns, etc.) - Confidence estimates for each component - Evidence history (links to the interaction logs that informed the model) - Timestamps for last update</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Model storage prototype</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Person model store</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>person_model_store <span class="ot">&lt;-</span> <span class="fu">new.env</span>()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>store_person_model <span class="ot">&lt;-</span> <span class="cf">function</span>(person_id, model) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  person_model_store[[person_id]] <span class="ot">&lt;-</span> model</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>retrieve_person_model <span class="ot">&lt;-</span> <span class="cf">function</span>(person_id) {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">exists</span>(person_id, <span class="at">envir =</span> person_model_store)) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(person_model_store[[person_id]])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Example person model</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>alex_model <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_id =</span> <span class="st">"Alex"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">desires =</span> <span class="fu">list</span>(</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">primary =</span> <span class="st">"recognition"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">secondary =</span> <span class="st">"autonomy"</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">confidence =</span> <span class="fl">0.75</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">fears =</span> <span class="fu">list</span>(</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">primary =</span> <span class="st">"public failure"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">secondary =</span> <span class="st">"being ignored"</span>,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">confidence =</span> <span class="fl">0.65</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">patterns =</span> <span class="fu">list</span>(</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"under_pressure"</span> <span class="ot">=</span> <span class="st">"withdraws and overprepares"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"when_challenged"</span> <span class="ot">=</span> <span class="st">"becomes defensive then conciliatory"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"confidence"</span> <span class="ot">=</span> <span class="fl">0.6</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>(),</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">evidence_count =</span> <span class="dv">12</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">store_person_model</span>(<span class="st">"Alex"</span>, alex_model)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">retrieve_person_model</span>(<span class="st">"Alex"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$person_id
+[1] "Alex"
+
+$desires
+$desires$primary
+[1] "recognition"
+
+$desires$secondary
+[1] "autonomy"
+
+$desires$confidence
+[1] 0.75
+
+
+$fears
+$fears$primary
+[1] "public failure"
+
+$fears$secondary
+[1] "being ignored"
+
+$fears$confidence
+[1] 0.65
+
+
+$patterns
+$patterns$under_pressure
+[1] "withdraws and overprepares"
+
+$patterns$when_challenged
+[1] "becomes defensive then conciliatory"
+
+$patterns$confidence
+[1] 0.6
+
+
+$last_updated
+[1] "2026-04-29"
+
+$evidence_count
+[1] 12</code></pre>
+</div>
+</div>
+</section>
+<section id="evidence-tracking-and-calibration" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="evidence-tracking-and-calibration"><span class="header-section-number">18.3.2</span> Evidence Tracking and Calibration</h3>
+<p>A critical function is tracking how well your models predict actual behavior. The evidence tracker maintains a record of predictions made, outcomes observed, and the accuracy of each.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Evidence tracking and calibration system</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>calibration_tracker <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">prediction_id =</span> <span class="fu">integer</span>(),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">model_type =</span> <span class="fu">character</span>(),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">prediction =</span> <span class="fu">character</span>(),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome =</span> <span class="fu">character</span>(),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">confidence =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">correct =</span> <span class="fu">logical</span>(),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>add_prediction_record <span class="ot">&lt;-</span> <span class="cf">function</span>(tracker, model_type, prediction, outcome, confidence) {</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  new_row <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">prediction_id =</span> <span class="fu">ifelse</span>(<span class="fu">nrow</span>(tracker) <span class="sc">==</span> <span class="dv">0</span>, <span class="dv">1</span>, <span class="fu">max</span>(tracker<span class="sc">$</span>prediction_id) <span class="sc">+</span> <span class="dv">1</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">model_type =</span> model_type,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">prediction =</span> prediction,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">outcome =</span> outcome,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">confidence =</span> confidence,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">correct =</span> <span class="fu">as.logical</span>(<span class="fu">ifelse</span>(prediction <span class="sc">==</span> outcome, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)),</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  tracker <span class="ot">&lt;-</span> <span class="fu">rbind</span>(tracker, new_row)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(tracker)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>calculate_calibration <span class="ot">&lt;-</span> <span class="cf">function</span>(tracker) {</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">nrow</span>(tracker) <span class="sc">&lt;</span> <span class="dv">5</span>) {</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">message =</span> <span class="st">"Insufficient data for calibration analysis"</span>))</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Binned confidence analysis</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  bins <span class="ot">&lt;-</span> <span class="fu">cut</span>(tracker<span class="sc">$</span>confidence, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.2</span>))</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>  bin_summary <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(correct <span class="sc">~</span> bins, <span class="at">data =</span> tracker, <span class="at">FUN =</span> mean)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  bin_count <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(correct <span class="sc">~</span> bins, <span class="at">data =</span> tracker, <span class="at">FUN =</span> length)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  result <span class="ot">&lt;-</span> <span class="fu">merge</span>(bin_summary, bin_count, <span class="at">by =</span> <span class="st">"bins"</span>, <span class="at">suffixes =</span> <span class="fu">c</span>(<span class="st">"_accuracy"</span>, <span class="st">"_count"</span>))</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(result) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"confidence_bin"</span>, <span class="st">"accuracy"</span>, <span class="st">"count"</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  result<span class="sc">$</span>calibration_error <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">as.numeric</span>(<span class="fu">sub</span>(<span class="st">".*,"</span>, <span class="st">""</span>, <span class="fu">sub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">(|</span><span class="sc">\\</span><span class="st">]"</span>, <span class="st">""</span>, result<span class="sc">$</span>confidence_bin))) <span class="sc">-</span> result<span class="sc">$</span>accuracy)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(result)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate predictions</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>tracker <span class="ot">&lt;-</span> calibration_tracker</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>) {</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  conf <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">1</span>, <span class="fl">0.3</span>, <span class="fl">0.95</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  pred <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"cooperative"</span>, <span class="st">"resistant"</span>, <span class="st">"neutral"</span>), <span class="dv">1</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  outcome <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"cooperative"</span>, <span class="st">"resistant"</span>, <span class="st">"neutral"</span>), <span class="dv">1</span>, </span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>                    <span class="at">prob =</span> <span class="fu">c</span>(conf, (<span class="dv">1</span><span class="sc">-</span>conf)<span class="sc">/</span><span class="dv">2</span>, (<span class="dv">1</span><span class="sc">-</span>conf)<span class="sc">/</span><span class="dv">2</span>))</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  tracker <span class="ot">&lt;-</span> <span class="fu">add_prediction_record</span>(tracker, <span class="st">"behavior"</span>, pred, outcome, conf)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"Calibration analysis:"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Calibration analysis:"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">calculate_calibration</span>(tracker))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in calculate_calibration(tracker): NAs introduced by coercion</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  confidence_bin  accuracy count calibration_error
+1      (0.2,0.4] 0.6666667     3                NA
+2      (0.4,0.6] 0.4166667    12                NA
+3      (0.6,0.8] 0.6000000    10                NA
+4        (0.8,1] 0.4000000     5                NA</code></pre>
+</div>
+</div>
+</section>
+<section id="prediction-generation" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="prediction-generation"><span class="header-section-number">18.3.3</span> Prediction Generation</h3>
+<p>The system can generate predictions by matching current situations against stored models. For example, given a person model and a situation model, the system can estimate the likelihood of various behavioral responses.</p>
+</section>
+<section id="playbook-suggestion" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="playbook-suggestion"><span class="header-section-number">18.3.4</span> Playbook Suggestion</h3>
+<p>When the modeler faces a situation requiring intervention, the system can retrieve past playbooks that succeeded in similar contexts. This case-based reasoning approach <span class="citation" data-cites="yin18">Yin (<a href="references.html#ref-yin18" role="doc-biblioref">2018</a>)</span> draws on the accumulated wisdom of previous interactions.</p>
+</section>
+<section id="post-interaction-review" class="level3" data-number="18.3.5">
+<h3 data-number="18.3.5" class="anchored" data-anchor-id="post-interaction-review"><span class="header-section-number">18.3.5</span> Post-Interaction Review</h3>
+<p>After each interaction, the system can prompt the modeler to: - Log what happened - Compare outcomes against predictions - Update relevant models - Note what was learned</p>
+<p>This structured review process is the engine of continuous improvement.</p>
+</section>
+</section>
+<section id="structured-notes-vs.-automated-analysis" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="structured-notes-vs.-automated-analysis"><span class="header-section-number">18.4</span> Structured Notes vs.&nbsp;Automated Analysis</h2>
+<p>A central design question is the balance between manual documentation and automated analysis.</p>
+<p><strong>Structured notes</strong> require the modeler to actively record observations, categorize events, and update models. This has the advantage of engaging the modeler’s attention and interpretive skills. The act of writing itself deepens understanding. The disadvantage is the time and discipline required.</p>
+<p><strong>Automated analysis</strong> uses algorithms to process interaction data — email metadata, meeting transcripts, calendar patterns — and generate insights without manual input. The advantage is scale and consistency. The disadvantage is that automated systems miss nuance, context, and meaning.</p>
+<p>The optimal approach is a hybrid: automated capture of objective data (frequency, timing, channel) combined with structured manual logging of subjective interpretation (tone, meaning, relationship quality).</p>
+</section>
+<section id="human-in-the-loop-the-modeler-remains-responsible" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="human-in-the-loop-the-modeler-remains-responsible"><span class="header-section-number">18.5</span> Human-in-the-Loop: The Modeler Remains Responsible</h2>
+<p>No matter how sophisticated the system, the modeler remains accountable for the models they hold, the predictions they make, and the interventions they design. The interaction intelligence system is a tool, not an authority.</p>
+<p>This principle has practical implications: - <strong>Always review system suggestions</strong> before adopting them - <strong>Maintain the ability to override</strong> any system recommendation - <strong>Regularly audit the system</strong> for bias, drift, or error - <strong>Know the system’s limitations</strong> and operate within them - <strong>Never delegate ethical judgment</strong> to an algorithm</p>
+<p>The human-in-the-loop principle is not merely pragmatic; it is ethical. Models of human beings affect how we treat them. The responsibility for that treatment cannot be outsourced.</p>
+</section>
+<section id="practical-implementation-from-spreadsheets-to-custom-software" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="practical-implementation-from-spreadsheets-to-custom-software"><span class="header-section-number">18.6</span> Practical Implementation: From Spreadsheets to Custom Software</h2>
+<p>The interaction intelligence system can be implemented at varying levels of sophistication.</p>
+<section id="level-1-spreadsheet-based" class="level3" data-number="18.6.1">
+<h3 data-number="18.6.1" class="anchored" data-anchor-id="level-1-spreadsheet-based"><span class="header-section-number">18.6.1</span> Level 1: Spreadsheet-Based</h3>
+<p>A simple spreadsheet with sheets for person models, interaction logs, and prediction tracking. This is accessible, flexible, and requires no technical skills.</p>
+</section>
+<section id="level-2-database-backed" class="level3" data-number="18.6.2">
+<h3 data-number="18.6.2" class="anchored" data-anchor-id="level-2-database-backed"><span class="header-section-number">18.6.2</span> Level 2: Database-Backed</h3>
+<p>A relational database (e.g., SQLite) with a simple front end. This enables more sophisticated querying, reporting, and data integrity.</p>
+</section>
+<section id="level-3-custom-application" class="level3" data-number="18.6.3">
+<h3 data-number="18.6.3" class="anchored" data-anchor-id="level-3-custom-application"><span class="header-section-number">18.6.3</span> Level 3: Custom Application</h3>
+<p>A purpose-built application with structured input forms, automated reminders, visualization dashboards, and basic analytics.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Level 1 prototype: spreadsheet-style system</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>build_spreadsheet_system <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  system <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">people =</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">person_id =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">name =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">last_updated =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">desire_primary =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">fear_primary =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">pattern_key =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">boundary_warning =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">interactions =</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">log_id =</span> <span class="fu">integer</span>(),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">date =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">person_id =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">setting =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">tone =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">outcome =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">surprise =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>      <span class="at">model_update_needed =</span> <span class="fu">logical</span>(),</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">predictions =</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>      <span class="at">prediction_id =</span> <span class="fu">integer</span>(),</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>      <span class="at">date =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>      <span class="at">person_id =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>      <span class="at">prediction_text =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>      <span class="at">confidence =</span> <span class="fu">numeric</span>(),</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>      <span class="at">outcome =</span> <span class="fu">character</span>(),</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>      <span class="at">correct =</span> <span class="fu">logical</span>(),</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(system)</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize system</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>my_system <span class="ot">&lt;-</span> <span class="fu">build_spreadsheet_system</span>()</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a person</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>my_system<span class="sc">$</span>people[<span class="dv">1</span>, ] <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P001"</span>, <span class="st">"Morgan"</span>, <span class="fu">as.character</span>(<span class="fu">Sys.Date</span>()),</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"status recognition"</span>, <span class="st">"public embarrassment"</span>,</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>  <span class="st">"overprepares under pressure"</span>, <span class="st">"avoid public criticism"</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Log an interaction</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>my_system<span class="sc">$</span>interactions[<span class="dv">1</span>, ] <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span>, <span class="fu">as.character</span>(<span class="fu">Sys.Date</span>()), <span class="st">"P001"</span>,</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>  <span class="st">"team meeting"</span>, <span class="st">"tense"</span>, <span class="st">"mixed"</span>,</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>  <span class="st">"offered unsolicited advice"</span>, <span class="cn">TRUE</span></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a><span class="co"># Record a prediction</span></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>my_system<span class="sc">$</span>predictions[<span class="dv">1</span>, ] <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span>, <span class="fu">as.character</span>(<span class="fu">Sys.Date</span>()), <span class="st">"P001"</span>,</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>  <span class="st">"will resist the proposed timeline change"</span>, <span class="fl">0.7</span>,</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>  <span class="st">"resisted"</span>, <span class="cn">TRUE</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"System status:"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "System status:"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">sapply</span>(my_system, nrow))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      people interactions  predictions 
+           1            1            1 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="privacy-data-security-and-ethical-boundaries" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="privacy-data-security-and-ethical-boundaries"><span class="header-section-number">18.7</span> Privacy, Data Security, and Ethical Boundaries</h2>
+<p>An interaction intelligence system contains sensitive information: your models of other people, your predictions about their behavior, and detailed records of your interactions. This data demands serious protection.</p>
+<section id="privacy-principles" class="level3" data-number="18.7.1">
+<h3 data-number="18.7.1" class="anchored" data-anchor-id="privacy-principles"><span class="header-section-number">18.7.1</span> Privacy Principles</h3>
+<ul>
+<li><strong>Data minimization</strong>: Store only what you need for modeling purposes</li>
+<li><strong>Access limitation</strong>: Only the modeler should have access</li>
+<li><strong>Storage security</strong>: Encrypt sensitive data, use password protection</li>
+<li><strong>Retention limits</strong>: Establish clear policies for data deletion</li>
+<li><strong>Anonymization</strong>: Remove identifying details when possible</li>
+</ul>
+</section>
+<section id="ethical-boundaries" class="level3" data-number="18.7.2">
+<h3 data-number="18.7.2" class="anchored" data-anchor-id="ethical-boundaries"><span class="header-section-number">18.7.2</span> Ethical Boundaries</h3>
+<ul>
+<li><strong>Do not share models</strong> without the subject’s knowledge and consent</li>
+<li><strong>Do not use models to manipulate</strong> or coerce</li>
+<li><strong>Do not let the system replace empathy</strong> or human judgment</li>
+<li><strong>Do not treat the system’s output as truth</strong> — it is always provisional</li>
+<li><strong>Do not build models of people without their implicit awareness</strong> in contexts where they would reasonably expect privacy</li>
+</ul>
+<p>The most sophisticated interaction intelligence system is worthless — worse, dangerous — if it is not governed by strong ethical principles.</p>
+</section>
+</section>
+<section id="worked-example-a-structured-note-taking-system-for-interaction-intelligence" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="worked-example-a-structured-note-taking-system-for-interaction-intelligence"><span class="header-section-number">18.8</span> Worked Example: A Structured Note-Taking System for Interaction Intelligence</h2>
+<p>Consider a consultant who works with multiple clients and needs to maintain accurate models of key stakeholders across different organizations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked example: Consultant's intelligence system</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>consultant_system <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Client model store</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  clients <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Add a client model</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  add_client <span class="ot">&lt;-</span> <span class="cf">function</span>(clients, name, org, role, desire, fear, pattern) {</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    clients[[name]] <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">org =</span> org,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">role =</span> role,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">desire =</span> desire,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">fear =</span> fear,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">pattern =</span> pattern,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">interaction_count =</span> <span class="dv">0</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">last_interaction =</span> <span class="cn">NULL</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">model_confidence =</span> <span class="fl">0.5</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(clients)</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Log an interaction</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  log_interaction <span class="ot">&lt;-</span> <span class="cf">function</span>(clients, name, date, context, key_insight, model_update) {</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(clients[[name]])) {</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>      clients[[name]]<span class="sc">$</span>interaction_count <span class="ot">&lt;-</span> clients[[name]]<span class="sc">$</span>interaction_count <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>      clients[[name]]<span class="sc">$</span>last_interaction <span class="ot">&lt;-</span> date</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>      clients[[name]]<span class="sc">$</span>model_confidence <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="dv">1</span>, clients[[name]]<span class="sc">$</span>model_confidence <span class="sc">+</span> <span class="fl">0.05</span>)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Store the interaction in an embedded list</span></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="fu">is.null</span>(clients[[name]]<span class="sc">$</span>interaction_log)) {</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>        clients[[name]]<span class="sc">$</span>interaction_log <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>      n <span class="ot">&lt;-</span> <span class="fu">length</span>(clients[[name]]<span class="sc">$</span>interaction_log) <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>      clients[[name]]<span class="sc">$</span>interaction_log[[n]] <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">date =</span> date,</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">context =</span> context,</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>        <span class="at">insight =</span> key_insight,</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>        <span class="at">model_update =</span> model_update</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(clients)</span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Generate prediction</span></span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>  predict_behavior <span class="ot">&lt;-</span> <span class="cf">function</span>(clients, name, situation) {</span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(clients[[name]])) <span class="fu">return</span>(<span class="st">"Unknown person"</span>)</span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>    desire <span class="ot">&lt;-</span> clients[[name]]<span class="sc">$</span>desire</span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>    fear <span class="ot">&lt;-</span> clients[[name]]<span class="sc">$</span>fear</span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Simple rule-based prediction</span></span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">grepl</span>(<span class="st">"public"</span>, situation)) {</span>
+<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="fu">paste</span>(<span class="st">"Likely to seek"</span>, desire, <span class="st">"and avoid"</span>, fear))</span>
+<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">grepl</span>(<span class="st">"negotiation"</span>, situation)) {</span>
+<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="fu">paste</span>(<span class="st">"Will push for"</span>, desire, <span class="st">"but concede if"</span>, fear, <span class="st">"is threatened"</span>))</span>
+<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="fu">paste</span>(<span class="st">"Default pattern:"</span>, clients[[name]]<span class="sc">$</span>pattern))</span>
+<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Return system functions</span></span>
+<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">clients =</span> clients,</span>
+<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">add_client =</span> add_client,</span>
+<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_interaction =</span> log_interaction,</span>
+<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">predict_behavior =</span> predict_behavior</span>
+<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize and use the system</span></span>
+<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a>cs <span class="ot">&lt;-</span> <span class="fu">consultant_system</span>()</span>
+<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a>cs<span class="sc">$</span>clients <span class="ot">&lt;-</span> cs<span class="sc">$</span><span class="fu">add_client</span>(cs<span class="sc">$</span>clients, <span class="st">"Sarah Chen"</span>, <span class="st">"TechCorp"</span>, <span class="st">"VP Product"</span>,</span>
+<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"innovation credit"</span>, <span class="st">"project failure"</span>,</span>
+<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"micromanages during uncertainty"</span>)</span>
+<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a>cs<span class="sc">$</span>clients <span class="ot">&lt;-</span> cs<span class="sc">$</span><span class="fu">log_interaction</span>(cs<span class="sc">$</span>clients, <span class="st">"Sarah Chen"</span>, <span class="st">"2026-04-15"</span>,</span>
+<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Product review meeting"</span>,</span>
+<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Sarah responded well to data-driven arguments"</span>,</span>
+<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Confirmed: values evidence over intuition"</span>)</span>
+<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"Prediction for board meeting:"</span>, </span>
+<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a>            cs<span class="sc">$</span><span class="fu">predict_behavior</span>(cs<span class="sc">$</span>clients, <span class="st">"Sarah Chen"</span>, <span class="st">"board meeting"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Prediction for board meeting: Default pattern: micromanages during uncertainty"</code></pre>
+</div>
+</div>
+</section>
+<section id="the-limits-of-systematization-when-intuition-still-beats-algorithms" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="the-limits-of-systematization-when-intuition-still-beats-algorithms"><span class="header-section-number">18.9</span> The Limits of Systematization: When Intuition Still Beats Algorithms</h2>
+<p>For all its benefits, systematic intelligence has limits. Some of the most important aspects of human interaction resist codification: - The flash of insight that recontextualizes an entire relationship - The intuitive sense that something is wrong despite contradictory evidence - The creative response that no playbook could have generated - The moment of authentic human connection that transcends analysis</p>
+<p>Kahneman’s distinction between System 1 (fast, intuitive) and System 2 (slow, analytical) thinking is instructive <span class="citation" data-cites="kahneman2011">Kahneman (<a href="references.html#ref-kahneman2011" role="doc-biblioref">2011</a>)</span>. An interaction intelligence system supports System 2. It does not replace System 1, nor should it. The goal is not to eliminate intuition but to calibrate it — to use systematic tracking to check when intuition is reliable and when it is leading us astray.</p>
+<p>The best practitioners use their intelligence system as a partner, not a master. They trust their gut but verify with data. They follow the system’s suggestions when evidence supports them and override when context demands it. They remain, always, the ultimate authors of their models and their actions.</p>
+</section>
+<section id="chapter-summary" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">18.10</span> Chapter Summary</h2>
+<p>A Human Interaction Intelligence System augments the modeler’s capacity to store, retrieve, analyze, and learn from interaction data. It encompasses model storage, evidence tracking, prediction generation, playbook suggestion, and post-interaction review. The system works best as a human-in-the-loop design, with the modeler retaining full responsibility for ethical judgment and creative response. Implementation can range from simple spreadsheets to custom software, depending on need and resources. Privacy, security, and ethical boundaries must be baked into the system from the start. And at every step, the system must remember its place: a support for human intelligence, not a replacement of it.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-kahneman2011" class="csl-entry" role="listitem">
+Kahneman, Daniel. 2011. <em>Thinking, Fast and Slow</em>. Farrar, Straus; Giroux.
+</div>
+<div id="ref-yin18" class="csl-entry" role="listitem">
+Yin, Robert K. 2018. <em>Case Study Research and Applications: Design and Methods</em>. 6th ed. Sage Publications.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch16-interaction-logs.html" class="pagination-link" aria-label="Chapter 16 — Interaction Logs and Case Records">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch18-toolkit-practice.html" class="pagination-link" aria-label="Chapter 18 — The Toolkit as Practice">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

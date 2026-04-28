@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Chapter 7 — Position Audit – Human Modeling and Intervention Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch08-trust-boundary.html" rel="next">
+<link href="./ch06-relation-model.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch07-position-audit.html">Part III — Diagnostic Tools</a></li><li class="breadcrumb-item"><a href="./ch07-position-audit.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Human Modeling and Intervention Tools</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Modeling Human Interaction</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-theory-to-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — From Theory to Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-evidence-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Evidence, Uncertainty, and Model Updating</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-modeling-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — The Human Interaction Modeling Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Core Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-person-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Person Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-situation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-relation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Diagnostic Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-position-audit.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-trust-boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-conflict-attraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Conflict and Attraction Diagnostic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Prediction Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-behavior-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-response-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-risk-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Intervention Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-self-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-playbook-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-ethical-intervention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Human Interaction Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-interaction-logs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-intelligence-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-toolkit-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">8.1</span> Introduction</a></li>
+  <li><a href="#the-six-dimensions-of-position" id="toc-the-six-dimensions-of-position" class="nav-link" data-scroll-target="#the-six-dimensions-of-position"><span class="header-section-number">8.2</span> The Six Dimensions of Position</a>
+  <ul class="collapse">
+  <li><a href="#visibility" id="toc-visibility" class="nav-link" data-scroll-target="#visibility"><span class="header-section-number">8.2.1</span> Visibility</a></li>
+  <li><a href="#credibility" id="toc-credibility" class="nav-link" data-scroll-target="#credibility"><span class="header-section-number">8.2.2</span> Credibility</a></li>
+  <li><a href="#reputation" id="toc-reputation" class="nav-link" data-scroll-target="#reputation"><span class="header-section-number">8.2.3</span> Reputation</a></li>
+  <li><a href="#scarcity" id="toc-scarcity" class="nav-link" data-scroll-target="#scarcity"><span class="header-section-number">8.2.4</span> Scarcity</a></li>
+  <li><a href="#leverage" id="toc-leverage" class="nav-link" data-scroll-target="#leverage"><span class="header-section-number">8.2.5</span> Leverage</a></li>
+  <li><a href="#optionality" id="toc-optionality" class="nav-link" data-scroll-target="#optionality"><span class="header-section-number">8.2.6</span> Optionality</a></li>
+  </ul></li>
+  <li><a href="#scoring-rubric-and-interpretation" id="toc-scoring-rubric-and-interpretation" class="nav-link" data-scroll-target="#scoring-rubric-and-interpretation"><span class="header-section-number">8.3</span> Scoring Rubric and Interpretation</a></li>
+  <li><a href="#how-position-affects-interaction-possibilities" id="toc-how-position-affects-interaction-possibilities" class="nav-link" data-scroll-target="#how-position-affects-interaction-possibilities"><span class="header-section-number">8.4</span> How Position Affects Interaction Possibilities</a></li>
+  <li><a href="#worked-example-mid-career-professional-seeking-a-leadership-role" id="toc-worked-example-mid-career-professional-seeking-a-leadership-role" class="nav-link" data-scroll-target="#worked-example-mid-career-professional-seeking-a-leadership-role"><span class="header-section-number">8.5</span> Worked Example: Mid-Career Professional Seeking a Leadership Role</a></li>
+  <li><a href="#position-trajectory-change-over-time" id="toc-position-trajectory-change-over-time" class="nav-link" data-scroll-target="#position-trajectory-change-over-time"><span class="header-section-number">8.6</span> Position Trajectory: Change Over Time</a></li>
+  <li><a href="#position-audit-scoring-tool-in-r" id="toc-position-audit-scoring-tool-in-r" class="nav-link" data-scroll-target="#position-audit-scoring-tool-in-r"><span class="header-section-number">8.7</span> Position Audit Scoring Tool in R</a></li>
+  <li><a href="#from-assessment-to-action" id="toc-from-assessment-to-action" class="nav-link" data-scroll-target="#from-assessment-to-action"><span class="header-section-number">8.8</span> From Assessment to Action</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch07-position-audit.html">Part III — Diagnostic Tools</a></li><li class="breadcrumb-item"><a href="./ch07-position-audit.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-position-audit" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p><strong>Core Question:</strong> How do you assess your visibility, credibility, reputation, scarcity, leverage, and optionality in any interaction context?</p>
+</blockquote>
+<section id="introduction" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">8.1</span> Introduction</h2>
+<p>Every human interaction unfolds within a structure of relative positions. Whether you are negotiating a contract, proposing a collaboration, or seeking mentorship, your effectiveness depends not only on what you say or do, but on where you stand in relation to others. This standing — your <em>social position</em> — is not a single attribute but a configuration of multiple dimensions that together determine how much influence, trust, and attention you command.</p>
+<p>Position audit is a diagnostic tool designed to make this implicit structure explicit. Drawing on established sociological and social psychological frameworks — from Goffman’s dramaturgical analysis <span class="citation" data-cites="goffman1959">Goffman (<a href="references.html#ref-goffman1959" role="doc-biblioref">1959</a>)</span> and French and Raven’s bases of social power <span class="citation" data-cites="french1959">French and Raven (<a href="references.html#ref-french1959" role="doc-biblioref">1959</a>)</span> to Bourdieu’s forms of capital <span class="citation" data-cites="bourdieu1986capital">Bourdieu (<a href="references.html#ref-bourdieu1986capital" role="doc-biblioref">1986</a>)</span> — position audit provides a systematic method for assessing where you (or your team, organization, or client) stand across six key dimensions.</p>
+<p>This chapter presents a complete framework for conducting a position audit, including definitions, indicators, assessment methods, scoring rubrics, and an R-based scoring tool.</p>
+</section>
+<section id="the-six-dimensions-of-position" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="the-six-dimensions-of-position"><span class="header-section-number">8.2</span> The Six Dimensions of Position</h2>
+<p>Position is not a single score but a profile across six dimensions. Each dimension captures a distinct aspect of social standing and interaction potential.</p>
+<section id="visibility" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="visibility"><span class="header-section-number">8.2.1</span> Visibility</h3>
+<p>Visibility captures <em>how seen you are</em> — in what contexts, by whom, and with what frequency. It is the basic precondition for influence: you cannot shape interactions if you are not on the radar.</p>
+<p><strong>Key indicators:</strong> - <strong>Reach:</strong> How many people in your target audience know your name, work, or role? - <strong>Context penetration:</strong> In how many different settings (professional circles, platforms, forums, organizations) do you appear? - <strong>Attention share:</strong> When you speak or contribute, do people take notice? Do your messages get responses? - <strong>Search presence:</strong> Are you findable? Do key stakeholders know how to locate you or your work?</p>
+<p><strong>Assessment methods:</strong> - Network mapping: identify nodes and connections across relevant contexts - Platform analytics: measure followers, engagement, mentions across professional networks - Structured interviews: ask colleagues and stakeholders: “Who do you think of when [topic] comes up?”</p>
+</section>
+<section id="credibility" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="credibility"><span class="header-section-number">8.2.2</span> Credibility</h3>
+<p>Credibility captures <em>how believable you are</em>. It reflects the alignment between what you say and what you have demonstrated through past action.</p>
+<p><strong>Key indicators:</strong> - <strong>Track record:</strong> What have you actually accomplished that is visible to others? - <strong>Expertise recognition:</strong> Do others in the relevant domain regard you as knowledgeable? - <strong>Consistency:</strong> Is there alignment between your stated positions and your known behaviors? - <strong>Certification signals:</strong> Do you hold credentials, awards, or affiliations that signal competence?</p>
+<p><strong>Assessment methods:</strong> - Track record analysis: document and audit past deliverables, outcomes, and acknowledgments - Referral mapping: who cites you or your work? In what contexts? - Consistency audit: compare stated intentions against observable past behavior</p>
+</section>
+<section id="reputation" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="reputation"><span class="header-section-number">8.2.3</span> Reputation</h3>
+<p>Reputation captures <em>what story others tell about you</em> — the collective narrative that has formed around your person, brand, or organization. Unlike credibility, which focuses on believability in the moment, reputation is the accumulated sediment of past interactions, filtered through social networks and third-party accounts.</p>
+<p><strong>Key indicators:</strong> - <strong>Narrative valence:</strong> Is the dominant story about you positive, negative, or mixed? - <strong>Narrative spread:</strong> How far has this story traveled? Through how many network hops? - <strong>Narrative stability:</strong> Has the story changed over time, or is it entrenched? - <strong>Narrative ownership:</strong> Who is telling the story about you? Do you have a voice in shaping it?</p>
+<p><strong>Assessment methods:</strong> - Stakeholder interviews: gather third-party accounts without leading the narrative - Social listening: monitor mentions across platforms, publications, and conversations - Reputation mapping: identify key narrators, amplifiers, and skeptics in your network</p>
+</section>
+<section id="scarcity" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="scarcity"><span class="header-section-number">8.2.4</span> Scarcity</h3>
+<p>Scarcity captures <em>what unique value you provide</em> that is not easily obtained elsewhere. It is the dimension that determines how replaceable you are in a given context.</p>
+<p><strong>Key indicators:</strong> - <strong>Uniqueness of offering:</strong> What can you do, provide, or enable that few others can? - <strong>Demand intensity:</strong> How much do others need what you offer? - <strong>Substitutability:</strong> How difficult would it be for others to find an alternative? - <strong>Time sensitivity:</strong> Is your value time-constrained? Does it decay?</p>
+<p><strong>Assessment methods:</strong> - Comparative analysis: map your offerings against competitor/peer offerings - Substitution cost estimation: what would it cost (time, money, quality) to replace you? - Demand signal tracking: monitor frequency and urgency of requests for your contribution</p>
+</section>
+<section id="leverage" class="level3" data-number="8.2.5">
+<h3 data-number="8.2.5" class="anchored" data-anchor-id="leverage"><span class="header-section-number">8.2.5</span> Leverage</h3>
+<p>Leverage captures <em>what influence you have over outcomes</em>. It reflects your capacity to shape decisions, access resources, and steer interactions toward desired endpoints.</p>
+<p><strong>Key indicators:</strong> - <strong>Decision influence:</strong> Do you have a voice in key decisions affecting your domain? - <strong>Resource control:</strong> Do you control access to resources (information, funding, connections, tools) that others need? - <strong>Agenda-setting power:</strong> Can you influence what topics are discussed and how they are framed? - <strong>Coalition capacity:</strong> Can you mobilize others to support your positions?</p>
+<p><strong>Assessment methods:</strong> - Decision mapping: trace who influenced recent key decisions and how - Resource dependency analysis: map who depends on whom for what resources <span class="citation" data-cites="coleman1990foundations">Coleman (<a href="references.html#ref-coleman1990foundations" role="doc-biblioref">1990</a>)</span> - Coalition mapping: identify actual and potential alliances</p>
+</section>
+<section id="optionality" class="level3" data-number="8.2.6">
+<h3 data-number="8.2.6" class="anchored" data-anchor-id="optionality"><span class="header-section-number">8.2.6</span> Optionality</h3>
+<p>Optionality captures <em>what alternatives you have</em>. It is the dimension of freedom — the range of viable paths available to you if the current relationship, role, or arrangement changes.</p>
+<p><strong>Key indicators:</strong> - <strong>Alternative count:</strong> How many viable options do you have? - <strong>Alternative quality:</strong> How good are these alternatives relative to your current situation? - <strong>Switching cost:</strong> What would it cost (economically, socially, emotionally) to exercise an alternative? - <strong>Exit readiness:</strong> How prepared are you to actually make a change?</p>
+<p><strong>Assessment methods:</strong> - BATNA analysis: assess Best Alternative to Negotiated Agreement <span class="citation" data-cites="fisher1981">Fisher and Ury (<a href="references.html#ref-fisher1981" role="doc-biblioref">1981</a>)</span> - Opportunity mapping: identify and evaluate other roles, partners, or contexts - Exit scenario planning: model the costs and consequences of exercising alternatives</p>
+</section>
+</section>
+<section id="scoring-rubric-and-interpretation" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="scoring-rubric-and-interpretation"><span class="header-section-number">8.3</span> Scoring Rubric and Interpretation</h2>
+<p>A position audit yields a six-dimensional profile. Each dimension can be scored on a 1–5 scale, where:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Score</th>
+<th>Label</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Critical deficit</td>
+<td>This dimension significantly undermines your position</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Below threshold</td>
+<td>You are present but weak on this dimension</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Functional</td>
+<td>You have adequate standing in this dimension</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Strong</td>
+<td>This dimension is a clear asset in your position</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Dominant</td>
+<td>This dimension is a source of exceptional advantage</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpreting the profile:</strong></p>
+<ul>
+<li><strong>Balanced profile (all scores 3–4):</strong> Solid general position. Consider which dimension could yield the highest ROI for targeted development.</li>
+<li><strong>Spiked profile (one or two 5s, several 2–3s):</strong> Position is driven by specific strengths. Vulnerable if those strengths erode or become less relevant.</li>
+<li><strong>Flat profile (all 2–3):</strong> Competent but not commanding. Strategic attention needed to build at least one area of distinction.</li>
+<li><strong>Gapped profile (mix of 5s and 1s):</strong> High potential but with critical vulnerabilities. Address the deficits as a priority.</li>
+<li><strong>Deficit profile (multiple 1–2s):</strong> Position is under threat. Focus on survival and rebuilding before seeking leverage.</li>
+</ul>
+</section>
+<section id="how-position-affects-interaction-possibilities" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="how-position-affects-interaction-possibilities"><span class="header-section-number">8.4</span> How Position Affects Interaction Possibilities</h2>
+<p>Different position profiles enable and constrain different interaction strategies:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Position Pattern</th>
+<th>Enabled Strategies</th>
+<th>Constrained Strategies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High visibility, low credibility</td>
+<td>Attention capture, initial engagement</td>
+<td>Persuasion, sustained influence</td>
+</tr>
+<tr class="even">
+<td>High credibility, low visibility</td>
+<td>Deep work within existing relationships</td>
+<td>New market entry, scaling</td>
+</tr>
+<tr class="odd">
+<td>High leverage, low optionality</td>
+<td>Aggressive short-term moves</td>
+<td>Risk-taking, principled stands</td>
+</tr>
+<tr class="even">
+<td>High optionality, low leverage</td>
+<td>Patient waiting, exploration</td>
+<td>Directing outcomes</td>
+</tr>
+<tr class="odd">
+<td>High scarcity, low reputation</td>
+<td>Niche dominance</td>
+<td>Cross-domain influence</td>
+</tr>
+</tbody>
+</table>
+<p>The most translationally powerful position is one in which multiple dimensions mutually reinforce each other — visibility feeds credibility, credibility builds reputation, reputation amplifies leverage, and all of it sustains optionality.</p>
+</section>
+<section id="worked-example-mid-career-professional-seeking-a-leadership-role" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="worked-example-mid-career-professional-seeking-a-leadership-role"><span class="header-section-number">8.5</span> Worked Example: Mid-Career Professional Seeking a Leadership Role</h2>
+<p><strong>Scenario:</strong> Alex is a senior engineer at a mid-sized technology company. Alex has strong technical skills and has delivered consistently on major projects. However, Alex has been passed over twice for team lead positions. Colleagues respect Alex’s work but do not naturally think of Alex as a leader. Alex wants to understand why and what to do.</p>
+<p><strong>Position audit results (pre-intervention):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Score</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visibility</td>
+<td>2</td>
+<td>Known within the immediate team but invisible to senior leadership and other departments</td>
+</tr>
+<tr class="even">
+<td>Credibility</td>
+<td>4</td>
+<td>Strong track record of technical delivery; respected for depth</td>
+</tr>
+<tr class="odd">
+<td>Reputation</td>
+<td>3</td>
+<td>Seen as “the quiet expert” — positive but passive narrative</td>
+</tr>
+<tr class="even">
+<td>Scarcity</td>
+<td>3</td>
+<td>Strong in one technical niche that is valued but has multiple practitioners</td>
+</tr>
+<tr class="odd">
+<td>Leverage</td>
+<td>2</td>
+<td>No influence on hiring decisions, project allocations, or strategic direction</td>
+</tr>
+<tr class="even">
+<td>Optionality</td>
+<td>3</td>
+<td>Could move to other companies but would face similar dynamics</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation:</strong> Alex has a credibility-anchored profile with critical deficits in visibility and leverage. Senior leadership does not know who Alex is, so they have no basis to entrust Alex with leadership even though Alex is technically qualified. The reputation narrative (“quiet expert”) reinforces invisibility rather than countering it.</p>
+<p><strong>Intervention plan:</strong> 1. <strong>Visibility:</strong> Present at three internal showcases in the next quarter. Volunteer for cross-functional initiatives. Schedule skip-level meetings with senior leaders. 2. <strong>Leverage:</strong> Offer mentorship to junior engineers (builds coalition capacity). Join the architecture review board (gains decision influence). 3. <strong>Narrative shift:</strong> Actively reframe personal narrative from “technical contributor” to “technical leader who enables others.” Start writing internal tech briefs distributed beyond the team.</p>
+<p><strong>Follow-up audit (6 months later):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Score</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visibility</td>
+<td>4</td>
+<td>Known to leadership; invited to strategic discussions</td>
+</tr>
+<tr class="even">
+<td>Credibility</td>
+<td>4</td>
+<td>Sustained; now also recognized for mentoring</td>
+</tr>
+<tr class="odd">
+<td>Reputation</td>
+<td>4</td>
+<td>Narrative shifting to “emerging leader”</td>
+</tr>
+<tr class="even">
+<td>Scarcity</td>
+<td>3</td>
+<td>Maintained niche; broadened domain slightly</td>
+</tr>
+<tr class="odd">
+<td>Leverage</td>
+<td>3</td>
+<td>Gained input on architecture decisions; mentoring builds soft influence</td>
+</tr>
+<tr class="even">
+<td>Optionality</td>
+<td>4</td>
+<td>Internal visibility creates new career paths; external recognition growing</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="position-trajectory-change-over-time" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="position-trajectory-change-over-time"><span class="header-section-number">8.6</span> Position Trajectory: Change Over Time</h2>
+<p>Position is not static. Regular trajectory tracking reveals whether your position is improving, plateauing, or declining:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Position trajectory simulation</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate position scores over four quarters</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>time_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Q1"</span>, <span class="st">"Q2"</span>, <span class="st">"Q3"</span>, <span class="st">"Q4"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>dimensions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Visibility"</span>, <span class="st">"Credibility"</span>, <span class="st">"Reputation"</span>, </span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Scarcity"</span>, <span class="st">"Leverage"</span>, <span class="st">"Optionality"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: ascending trajectory</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ascending <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Time =</span> time_points,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Visibility =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Credibility =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Reputation  =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Scarcity    =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">Leverage    =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">Optionality =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Reshape for ggplot</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ascending_long <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(ascending, </span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                               <span class="at">cols =</span> <span class="sc">-</span>Time, </span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                               <span class="at">names_to =</span> <span class="st">"Dimension"</span>, </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                               <span class="at">values_to =</span> <span class="st">"Score"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ascending_long, <span class="fu">aes</span>(<span class="at">x =</span> Time, <span class="at">y =</span> Score, </span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>                           <span class="at">color =</span> Dimension, <span class="at">group =</span> Dimension)) <span class="sc">+</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>), <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Position Trajectory — Ascending Profile"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Quarterly position audit showing targeted improvement"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Assessment Period"</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Score (1–5)"</span>) <span class="sc">+</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch07-position-audit_files/figure-html/position-trajectory-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="position-audit-scoring-tool-in-r" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="position-audit-scoring-tool-in-r"><span class="header-section-number">8.7</span> Position Audit Scoring Tool in R</h2>
+<p>Below is a complete R function for conducting a position audit. It takes raw responses from indicator assessments and returns a scored profile with interpretive guidance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Position Audit Scoring Tool</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' Computes position scores across six dimensions and provides</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#' interpretive guidance based on the resulting profile.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param indicators A data frame with indicator scores for each dimension.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#'   Must contain columns: Dimension (factor), Indicator (character), Score (1-5).</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @return A list with dimension means, overall profile, and interpretation.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>position_audit <span class="ot">&lt;-</span> <span class="cf">function</span>(indicators) {</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define dimension-indicator mapping</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  dimension_map <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">Visibility   =</span> <span class="fu">c</span>(<span class="st">"reach"</span>, <span class="st">"context_penetration"</span>, <span class="st">"attention_share"</span>, </span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"search_presence"</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">Credibility  =</span> <span class="fu">c</span>(<span class="st">"track_record"</span>, <span class="st">"expertise_recognition"</span>, <span class="st">"consistency"</span>, </span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"certification_signals"</span>),</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">Reputation   =</span> <span class="fu">c</span>(<span class="st">"narrative_valence"</span>, <span class="st">"narrative_spread"</span>, </span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"narrative_stability"</span>, <span class="st">"narrative_ownership"</span>),</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">Scarcity     =</span> <span class="fu">c</span>(<span class="st">"uniqueness_offering"</span>, <span class="st">"demand_intensity"</span>, </span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"substitutability"</span>, <span class="st">"time_sensitivity"</span>),</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">Leverage     =</span> <span class="fu">c</span>(<span class="st">"decision_influence"</span>, <span class="st">"resource_control"</span>, </span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"agenda_setting"</span>, <span class="st">"coalition_capacity"</span>),</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">Optionality  =</span> <span class="fu">c</span>(<span class="st">"alternative_count"</span>, <span class="st">"alternative_quality"</span>, </span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"switching_cost"</span>, <span class="st">"exit_readiness"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Compute mean score per dimension</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> <span class="fu">sapply</span>(dimension_map, <span class="cf">function</span>(indicators_list) {</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    relevant <span class="ot">&lt;-</span> indicators<span class="sc">$</span>Indicator <span class="sc">%in%</span> indicators_list</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">sum</span>(relevant) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="cn">NA</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(indicators<span class="sc">$</span>Score[relevant], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Overall composite</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  composite <span class="ot">&lt;-</span> <span class="fu">mean</span>(scores, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Profile classification</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  classify_profile <span class="ot">&lt;-</span> <span class="cf">function</span>(scores) {</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    n_dims <span class="ot">&lt;-</span> <span class="fu">length</span>(scores)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    n_high <span class="ot">&lt;-</span> <span class="fu">sum</span>(scores <span class="sc">&gt;=</span> <span class="dv">4</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    n_low  <span class="ot">&lt;-</span> <span class="fu">sum</span>(scores <span class="sc">&lt;=</span> <span class="dv">2</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    n_func <span class="ot">&lt;-</span> <span class="fu">sum</span>(scores <span class="sc">&gt;=</span> <span class="dv">3</span> <span class="sc">&amp;</span> scores <span class="sc">&lt;</span> <span class="dv">4</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (n_low <span class="sc">&gt;=</span> <span class="dv">3</span>) {</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="st">"Deficit profile — Position is under threat. Focus on rebuilding."</span>)</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (n_high <span class="sc">&gt;=</span> <span class="dv">2</span> <span class="sc">&amp;&amp;</span> n_low <span class="sc">&gt;=</span> <span class="dv">2</span>) {</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="st">"Gapped profile — High potential with critical vulnerabilities."</span>)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">all</span>(scores <span class="sc">&gt;=</span> <span class="dv">3</span> <span class="sc">&amp;</span> scores <span class="sc">&lt;</span> <span class="fl">4.5</span>)) {</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="st">"Balanced profile — Solid general position."</span>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (n_high <span class="sc">&gt;=</span> <span class="dv">2</span>) {</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="st">"Spiked profile — Driven by specific strengths. Monitor for fragility."</span>)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="st">"Flat profile — Competent but not commanding. Build distinction."</span>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  interpretation <span class="ot">&lt;-</span> <span class="fu">classify_profile</span>(scores)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Return results</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">dimension_scores =</span> scores,</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">composite_score  =</span> composite,</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">interpretation   =</span> interpretation,</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">raw_data         =</span> indicators</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="co"># Example usage:</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="co"># indicators &lt;- data.frame(</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="co">#   Dimension = c("Visibility", "Visibility", "Credibility", ...),</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="co">#   Indicator = c("reach", "context_penetration", "track_record", ...),</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="co">#   Score     = c(3, 2, 4, ...)</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="co"># result &lt;- position_audit(indicators)</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="co"># print(result$dimension_scores)</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="co"># cat(result$interpretation)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="from-assessment-to-action" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="from-assessment-to-action"><span class="header-section-number">8.8</span> From Assessment to Action</h2>
+<p>A position audit is only valuable if it leads to strategic action. The following diagnostic questions help bridge assessment to intervention:</p>
+<ol type="1">
+<li><strong>Which dimension has the greatest gap between current and desired position?</strong> This is your priority focus area.</li>
+<li><strong>Which dimension, if improved, would create the most downstream benefits?</strong> For example, increasing visibility often makes leverage and optionality easier to build.</li>
+<li><strong>Which dimension carries the most risk if it erodes further?</strong> A dimension at score 1 or trending downward is a vulnerability that can undermine all other gains.</li>
+<li><strong>Are there reinforcing loops you can activate?</strong> Visibility → credibility → reputation → leverage is a classic virtuous cycle. Identify where you can break into this loop.</li>
+<li><strong>What specific behaviors, relationships, or structural changes would shift the score on your target dimension?</strong> Translate scores into concrete actions.</li>
+</ol>
+</section>
+<section id="summary" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.9</span> Summary</h2>
+<p>Position audit provides a systematic framework for diagnosing social standing across six dimensions: visibility, credibility, reputation, scarcity, leverage, and optionality. By making the implicit structure of social position explicit, it enables targeted intervention strategies that improve interaction effectiveness across contexts.</p>
+<p>The R tool included in this chapter allows practitioners to conduct repeatable, trackable position audits. When used periodically, it reveals trajectory — showing not only where you are but whether and how your position is changing over time. In the next chapter, we turn from position to the closely related dimension of trust, exploring how to diagnose the quality and boundaries of trusting relationships.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bourdieu1986capital" class="csl-entry" role="listitem">
+Bourdieu, Pierre. 1986. <span>“The Forms of Capital.”</span> In <em>Handbook of Theory and Research for the Sociology of Education</em>, edited by John G. Richardson. Greenwood Press.
+</div>
+<div id="ref-coleman1990foundations" class="csl-entry" role="listitem">
+Coleman, James S. 1990. <em>Foundations of Social Theory</em>. Belknap Press.
+</div>
+<div id="ref-fisher1981" class="csl-entry" role="listitem">
+Fisher, Roger, and William Ury. 1981. <em>Getting to Yes: Negotiating Agreement Without Giving in</em>. Houghton Mifflin.
+</div>
+<div id="ref-french1959" class="csl-entry" role="listitem">
+French, John R. P., and Bertram Raven. 1959. <span>“The Bases of Social Power.”</span> In <em>Studies in Social Power</em>, edited by Dorwin Cartwright. Institute for Social Research.
+</div>
+<div id="ref-goffman1959" class="csl-entry" role="listitem">
+Goffman, Erving. 1959. <em>The Presentation of Self in Everyday Life</em>. Anchor Books.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch06-relation-model.html" class="pagination-link" aria-label="Relation Model Template">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch08-trust-boundary.html" class="pagination-link" aria-label="Chapter 8 — Trust and Boundary Diagnostic">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

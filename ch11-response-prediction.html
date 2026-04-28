@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Chapter 11 — Response Prediction – Human Modeling and Intervention Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch12-risk-prediction.html" rel="next">
+<link href="./ch10-behavior-prediction.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10-behavior-prediction.html">Part IV — Prediction Tools</a></li><li class="breadcrumb-item"><a href="./ch11-response-prediction.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Human Modeling and Intervention Tools</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Modeling Human Interaction</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-theory-to-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — From Theory to Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-evidence-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Evidence, Uncertainty, and Model Updating</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-modeling-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — The Human Interaction Modeling Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Core Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-person-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Person Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-situation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-relation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Diagnostic Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-position-audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-trust-boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-conflict-attraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Conflict and Attraction Diagnostic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Prediction Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-behavior-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-response-prediction.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-risk-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Intervention Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-self-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-playbook-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-ethical-intervention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Human Interaction Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-interaction-logs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-intelligence-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-toolkit-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#response-prediction-as-a-special-case" id="toc-response-prediction-as-a-special-case" class="nav-link active" data-scroll-target="#response-prediction-as-a-special-case"><span class="header-section-number">12.1</span> Response Prediction as a Special Case</a></li>
+  <li><a href="#the-stimulus-response-framework-in-human-interaction" id="toc-the-stimulus-response-framework-in-human-interaction" class="nav-link" data-scroll-target="#the-stimulus-response-framework-in-human-interaction"><span class="header-section-number">12.2</span> The Stimulus-Response Framework in Human Interaction</a></li>
+  <li><a href="#types-of-responses" id="toc-types-of-responses" class="nav-link" data-scroll-target="#types-of-responses"><span class="header-section-number">12.3</span> Types of Responses</a>
+  <ul class="collapse">
+  <li><a href="#acceptance" id="toc-acceptance" class="nav-link" data-scroll-target="#acceptance"><span class="header-section-number">12.3.1</span> Acceptance</a></li>
+  <li><a href="#rejection" id="toc-rejection" class="nav-link" data-scroll-target="#rejection"><span class="header-section-number">12.3.2</span> Rejection</a></li>
+  <li><a href="#deflection" id="toc-deflection" class="nav-link" data-scroll-target="#deflection"><span class="header-section-number">12.3.3</span> Deflection</a></li>
+  <li><a href="#negotiation" id="toc-negotiation" class="nav-link" data-scroll-target="#negotiation"><span class="header-section-number">12.3.4</span> Negotiation</a></li>
+  <li><a href="#escalation" id="toc-escalation" class="nav-link" data-scroll-target="#escalation"><span class="header-section-number">12.3.5</span> Escalation</a></li>
+  <li><a href="#withdrawal" id="toc-withdrawal" class="nav-link" data-scroll-target="#withdrawal"><span class="header-section-number">12.3.6</span> Withdrawal</a></li>
+  </ul></li>
+  <li><a href="#factors-shaping-response" id="toc-factors-shaping-response" class="nav-link" data-scroll-target="#factors-shaping-response"><span class="header-section-number">12.4</span> Factors Shaping Response</a>
+  <ul class="collapse">
+  <li><a href="#how-the-message-lands" id="toc-how-the-message-lands" class="nav-link" data-scroll-target="#how-the-message-lands"><span class="header-section-number">12.4.1</span> How the Message Lands</a></li>
+  <li><a href="#how-the-person-interprets-it" id="toc-how-the-person-interprets-it" class="nav-link" data-scroll-target="#how-the-person-interprets-it"><span class="header-section-number">12.4.2</span> How the Person Interprets It</a></li>
+  <li><a href="#what-options-they-see" id="toc-what-options-they-see" class="nav-link" data-scroll-target="#what-options-they-see"><span class="header-section-number">12.4.3</span> What Options They See</a></li>
+  <li><a href="#what-they-expect-from-the-relationship" id="toc-what-they-expect-from-the-relationship" class="nav-link" data-scroll-target="#what-they-expect-from-the-relationship"><span class="header-section-number">12.4.4</span> What They Expect from the Relationship</a></li>
+  </ul></li>
+  <li><a href="#response-surface-mapping" id="toc-response-surface-mapping" class="nav-link" data-scroll-target="#response-surface-mapping"><span class="header-section-number">12.5</span> Response Surface Mapping</a></li>
+  <li><a href="#pre-mortem-anticipating-negative-responses" id="toc-pre-mortem-anticipating-negative-responses" class="nav-link" data-scroll-target="#pre-mortem-anticipating-negative-responses"><span class="header-section-number">12.6</span> Pre-Mortem: Anticipating Negative Responses</a></li>
+  <li><a href="#worked-example-the-difficult-conversation" id="toc-worked-example-the-difficult-conversation" class="nav-link" data-scroll-target="#worked-example-the-difficult-conversation"><span class="header-section-number">12.7</span> Worked Example: The Difficult Conversation</a></li>
+  <li><a href="#iterative-refinement-how-responses-update-predictions" id="toc-iterative-refinement-how-responses-update-predictions" class="nav-link" data-scroll-target="#iterative-refinement-how-responses-update-predictions"><span class="header-section-number">12.8</span> Iterative Refinement: How Responses Update Predictions</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10-behavior-prediction.html">Part IV — Prediction Tools</a></li><li class="breadcrumb-item"><a href="./ch11-response-prediction.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-response-prediction" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>How to predict how someone may respond to a message, request, boundary, or offer.</p>
+</blockquote>
+<section id="response-prediction-as-a-special-case" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="response-prediction-as-a-special-case"><span class="header-section-number">12.1</span> Response Prediction as a Special Case</h2>
+<p>Response prediction is a special case of the broader behavior prediction framework introduced in Chapter 10. The difference is one of focus and granularity. Where general behavior prediction asks “what will this person do in this situation?”, response prediction asks a narrower question: <strong>“How will this person respond to this specific stimulus from me?”</strong></p>
+<p>This shift has three consequences that make response prediction both easier and harder than general behavior prediction:</p>
+<ol type="1">
+<li><strong>The stimulus is known</strong> — we know what we plan to say or do, so we can analyze its properties in detail rather than guessing at situational triggers.</li>
+<li><strong>The relationship is central</strong> — the response depends critically on the history, power dynamics, and expectations between the two parties, making the relation model especially important.</li>
+<li><strong>The time horizon is short</strong> — responses typically occur in seconds, minutes, or days, not weeks or months, which limits the range of possible influences but increases the importance of immediate state factors.</li>
+</ol>
+<p>Response prediction is the skill that underlies effective communication planning, conflict anticipation, and intervention design. Every message we send carries an implicit prediction about how it will be received; making that prediction explicit and structured improves both the message and the relationship.</p>
+</section>
+<section id="the-stimulus-response-framework-in-human-interaction" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="the-stimulus-response-framework-in-human-interaction"><span class="header-section-number">12.2</span> The Stimulus-Response Framework in Human Interaction</h2>
+<p>The classic S-R (stimulus-response) framework from behaviorist psychology <span class="citation" data-cites="skinner1953science">Skinner (<a href="references.html#ref-skinner1953science" role="doc-biblioref">1953</a>)</span> has been rightly criticized for its oversimplification of human cognition. But as a <em>structuring device</em> for prediction, it remains useful if we expand it to include the mediating processes that a purely behaviorist account ignores.</p>
+<p>Our expanded framework takes the form:</p>
+<p><span class="math display">\[R = f(S, P_m, S_m, R_m)\]</span></p>
+<p>Where: - <span class="math inline">\(R\)</span> is the response (observable behavior) - <span class="math inline">\(S\)</span> is the stimulus (the message, request, boundary, or offer) - <span class="math inline">\(P_m\)</span> is the person model of the recipient - <span class="math inline">\(S_m\)</span> is the situation model (the context in which the stimulus arrives) - <span class="math inline">\(R_m\)</span> is the relation model (the history and expectations of the relationship)</p>
+<p>The stimulus <span class="math inline">\(S\)</span> itself can be decomposed into features that determine its impact:</p>
+<ul>
+<li><strong>Content</strong>: what is being said or asked</li>
+<li><strong>Framing</strong>: how it is presented (positive/negative, direct/indirect)</li>
+<li><strong>Timing</strong>: when it arrives (good moment? bad moment?)</li>
+<li><strong>Medium</strong>: how it is delivered (face-to-face, text, email, phone)</li>
+<li><strong>Relationship context</strong>: what has been said before, what is at stake</li>
+</ul>
+</section>
+<section id="types-of-responses" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="types-of-responses"><span class="header-section-number">12.3</span> Types of Responses</h2>
+<p>Not all responses are equal. A useful taxonomy distinguishes six broad response categories. Each has distinct implications for the interaction and different predictors.</p>
+<section id="acceptance" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="acceptance"><span class="header-section-number">12.3.1</span> Acceptance</h3>
+<p>The person agrees to the request, message, or offer as given. Acceptance is the predicted response when:</p>
+<ul>
+<li>The stimulus is well-aligned with the person’s goals</li>
+<li>The cost of acceptance is low or acceptable</li>
+<li>The person sees acceptance as consistent with their identity</li>
+<li>The relationship context supports agreement</li>
+</ul>
+</section>
+<section id="rejection" class="level3" data-number="12.3.2">
+<h3 data-number="12.3.2" class="anchored" data-anchor-id="rejection"><span class="header-section-number">12.3.2</span> Rejection</h3>
+<p>The person declines. Rejection occurs when:</p>
+<ul>
+<li>The stimulus conflicts with the person’s goals or values</li>
+<li>The costs of acceptance are too high</li>
+<li>The person sees rejection as identity-consistent or relationship-appropriate</li>
+<li>There is no strong social pressure to accept</li>
+</ul>
+</section>
+<section id="deflection" class="level3" data-number="12.3.3">
+<h3 data-number="12.3.3" class="anchored" data-anchor-id="deflection"><span class="header-section-number">12.3.3</span> Deflection</h3>
+<p>The person avoids a direct response. Deflection includes changing the subject, deferring the decision, or responding with a non-answer. Deflection is predicted when:</p>
+<ul>
+<li>The person is conflicted (motivations pull in different directions)</li>
+<li>The stimulus touches on a sensitive or threatening topic</li>
+<li>The person lacks the cognitive or emotional resources to engage directly</li>
+<li>The relationship dynamics make direct response risky</li>
+</ul>
+</section>
+<section id="negotiation" class="level3" data-number="12.3.4">
+<h3 data-number="12.3.4" class="anchored" data-anchor-id="negotiation"><span class="header-section-number">12.3.4</span> Negotiation</h3>
+<p>The person counters with an alternative. Negotiation is distinct from acceptance or rejection — the person engages with the stimulus but proposes modification. This is predicted when:</p>
+<ul>
+<li>The person has a stake in the outcome but is not satisfied with the terms</li>
+<li>The person sees room for mutual benefit</li>
+<li>The relationship supports bargaining</li>
+<li>The person has the resources and confidence to engage</li>
+</ul>
+</section>
+<section id="escalation" class="level3" data-number="12.3.5">
+<h3 data-number="12.3.5" class="anchored" data-anchor-id="escalation"><span class="header-section-number">12.3.5</span> Escalation</h3>
+<p>The person responds more intensely than the stimulus warrants. Escalation includes raising the emotional tone, expanding the scope of the issue, or bringing in additional parties. Escalation is predicted when:</p>
+<ul>
+<li>The stimulus touches a sensitive history (accumulated grievances)</li>
+<li>The person is in a heightened emotional state</li>
+<li>Identity is threatened</li>
+<li>The situation is perceived as high-stakes or zero-sum</li>
+</ul>
+</section>
+<section id="withdrawal" class="level3" data-number="12.3.6">
+<h3 data-number="12.3.6" class="anchored" data-anchor-id="withdrawal"><span class="header-section-number">12.3.6</span> Withdrawal</h3>
+<p>The person disengages — physically, emotionally, or communicatively. Withdrawal includes silence, leaving the conversation, or emotional shutdown. Withdrawal is predicted when:</p>
+<ul>
+<li>The person feels overwhelmed or threatened</li>
+<li>The costs of engagement exceed perceived benefits</li>
+<li>The person sees no viable path to a positive outcome</li>
+<li>The relationship context makes withdrawal safe or normative</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Response type classification and prediction</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>classify_response_type <span class="ot">&lt;-</span> <span class="cf">function</span>(response_text) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Simple keyword-based classifier for response types</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># In practice, this would use more sophisticated NLP or human coding</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  keywords <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">acceptance =</span> <span class="fu">c</span>(<span class="st">"yes"</span>, <span class="st">"agree"</span>, <span class="st">"okay"</span>, <span class="st">"sure"</span>, <span class="st">"fine"</span>, <span class="st">"happy to"</span>, <span class="st">"good idea"</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">rejection =</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"can't"</span>, <span class="st">"won't"</span>, <span class="st">"unfortunately"</span>, <span class="st">"decline"</span>, <span class="st">"not possible"</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">deflection =</span> <span class="fu">c</span>(<span class="st">"let me think"</span>, <span class="st">"later"</span>, <span class="st">"not now"</span>, <span class="st">"maybe"</span>, <span class="st">"we'll see"</span>, <span class="st">"other priorities"</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">negotiation =</span> <span class="fu">c</span>(<span class="st">"how about"</span>, <span class="st">"what if"</span>, <span class="st">"alternative"</span>, <span class="st">"counter"</span>, <span class="st">"instead"</span>, <span class="st">"if you"</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">escalation =</span> <span class="fu">c</span>(<span class="st">"always"</span>, <span class="st">"never"</span>, <span class="st">"you always"</span>, <span class="st">"this is typical"</span>, <span class="st">"I can't believe"</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">withdrawal =</span> <span class="fu">c</span>(<span class="st">"silence"</span>, <span class="st">"fine"</span>, <span class="st">"whatever"</span>, <span class="st">"I'm done"</span>, <span class="st">"leave me alone"</span>, <span class="st">"ok"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  text_lower <span class="ot">&lt;-</span> <span class="fu">tolower</span>(response_text)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> <span class="fu">sapply</span>(keywords, <span class="cf">function</span>(kws) {</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">sapply</span>(kws, <span class="cf">function</span>(kw) <span class="fu">grepl</span>(kw, text_lower, <span class="at">fixed =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">names</span>(<span class="fu">which.max</span>(scores)))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Example</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>responses <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Yes, I think that works for me. Let's proceed."</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"No, I'm not comfortable with that arrangement."</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Let me think about it and get back to you next week."</span>,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"How about we split the difference? I could do 60/40."</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"You NEVER listen to my concerns. This is exactly what happened last time."</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="st">"... (silence)"</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (r <span class="cf">in</span> responses) {</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Response:"</span>, r, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Type:"</span>, <span class="fu">classify_response_type</span>(r), <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="factors-shaping-response" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="factors-shaping-response"><span class="header-section-number">12.4</span> Factors Shaping Response</h2>
+<p>To predict which of these response types will occur, we need to assess four layers of influence.</p>
+<section id="how-the-message-lands" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="how-the-message-lands"><span class="header-section-number">12.4.1</span> How the Message Lands</h3>
+<p>The same message can land very differently depending on how it is delivered:</p>
+<ul>
+<li><strong>Framing</strong>: A request framed as an opportunity is processed differently than one framed as an obligation. Gain-framed messages tend to elicit more positive responses when the action is prevention-oriented; loss-framed messages can be more effective for detection-oriented actions <span class="citation" data-cites="rothman2006shaping">Rothman and Salovey (<a href="references.html#ref-rothman2006shaping" role="doc-biblioref">2006</a>)</span>. The framing determines the initial emotional and cognitive processing of the stimulus.</li>
+<li><strong>Timing</strong>: A request made when the person is stressed, distracted, or emotionally depleted is far more likely to trigger deflection or rejection than the same request made when they are resourced and receptive. Timing is often the most controllable and most neglected variable in communication planning.</li>
+<li><strong>Medium</strong>: Face-to-face requests carry richer social information (tone, expression, posture) but also greater social pressure. Text-based communication reduces pressure but increases ambiguity. The medium shapes both the likelihood and the nature of the response.</li>
+</ul>
+</section>
+<section id="how-the-person-interprets-it" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="how-the-person-interprets-it"><span class="header-section-number">12.4.2</span> How the Person Interprets It</h3>
+<p>Once the message lands, it is interpreted through the lens of the recipient’s person model:</p>
+<ul>
+<li><strong>Their mental model of the situation</strong>: Do they see this as a collaboration, a demand, a test, or a threat? The same request can be interpreted as reasonable or unreasonable depending on the frame the person brings.</li>
+<li><strong>Their history</strong>: Past interactions with the sender create expectations that shape interpretation. A person who has been misled before will interpret ambiguous messages more suspiciously.</li>
+<li><strong>Their current state</strong>: Emotional, cognitive, and physiological state all affect interpretation. Fatigue reduces the capacity for nuanced processing; stress narrows attention to threat-relevant features; positive mood broadens interpretation.</li>
+</ul>
+</section>
+<section id="what-options-they-see" class="level3" data-number="12.4.3">
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="what-options-they-see"><span class="header-section-number">12.4.3</span> What Options They See</h3>
+<p>The person’s situation model determines what response options they perceive as available and viable:</p>
+<ul>
+<li><strong>Feigned ignorance</strong>: Is it socially acceptable to not understand?</li>
+<li><strong>Deflection pathways</strong>: Can they defer without seeming evasive?</li>
+<li><strong>Exit options</strong>: Can they leave the conversation?</li>
+<li><strong>Appeal options</strong>: Can they escalate to a higher authority?</li>
+<li><strong>Status quo</strong>: Can they simply do nothing?</li>
+</ul>
+<p>A person who sees many viable response options is more likely to engage with the stimulus. A person who sees only yes or no — and finds both unpalatable — is more likely to deflect, escalate, or withdraw.</p>
+</section>
+<section id="what-they-expect-from-the-relationship" class="level3" data-number="12.4.4">
+<h3 data-number="12.4.4" class="anchored" data-anchor-id="what-they-expect-from-the-relationship"><span class="header-section-number">12.4.4</span> What They Expect from the Relationship</h3>
+<p>The relation model shapes the social logic of the response:</p>
+<ul>
+<li><strong>Power dynamics</strong>: Does the person feel they can say no without retaliation?</li>
+<li><strong>Trust level</strong>: Does the person believe the sender has their interests in mind?</li>
+<li><strong>Relationship norms</strong>: What is the expected way to handle disagreement in this relationship?</li>
+<li><strong>History of reciprocity</strong>: Has there been a pattern of mutual accommodation or one-sided extraction?</li>
+</ul>
+</section>
+</section>
+<section id="response-surface-mapping" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="response-surface-mapping"><span class="header-section-number">12.5</span> Response Surface Mapping</h2>
+<p>Response surface mapping is a technique for visualizing how predicted responses vary across different conditions. By systematically varying key features of the stimulus and the context, we can identify regions where different response types are likely.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Response surface mapping</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>response_surface <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">request_importance =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.05</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                              <span class="at">relationship_trust =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.05</span>)) {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Map response likelihood across two dimensions:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># - request_importance: how important the request is to the sender</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># - relationship_trust: level of trust in the relationship</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">importance =</span> request_importance,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">trust =</span> relationship_trust</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Simplified response probability model</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>prob_acceptance <span class="ot">&lt;-</span> grid<span class="sc">$</span>trust <span class="sc">*</span> <span class="fl">0.7</span> <span class="sc">+</span> </span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>                          (<span class="dv">1</span> <span class="sc">-</span> grid<span class="sc">$</span>importance) <span class="sc">*</span> <span class="fl">0.3</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>prob_rejection <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> grid<span class="sc">$</span>trust) <span class="sc">*</span> <span class="fl">0.6</span> <span class="sc">+</span> </span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                          grid<span class="sc">$</span>importance <span class="sc">*</span> <span class="fl">0.4</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>prob_negotiation <span class="ot">&lt;-</span> grid<span class="sc">$</span>trust <span class="sc">*</span> <span class="fl">0.3</span> <span class="sc">+</span> </span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                            grid<span class="sc">$</span>importance <span class="sc">*</span> <span class="fl">0.5</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Normalize</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">&lt;-</span> grid<span class="sc">$</span>prob_acceptance <span class="sc">+</span> grid<span class="sc">$</span>prob_rejection <span class="sc">+</span> grid<span class="sc">$</span>prob_negotiation</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>prob_acceptance <span class="ot">&lt;-</span> grid<span class="sc">$</span>prob_acceptance <span class="sc">/</span> total</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>prob_rejection <span class="ot">&lt;-</span> grid<span class="sc">$</span>prob_rejection <span class="sc">/</span> total</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>prob_negotiation <span class="ot">&lt;-</span> grid<span class="sc">$</span>prob_negotiation <span class="sc">/</span> total</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Determine most likely response</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  grid<span class="sc">$</span>most_likely <span class="ot">&lt;-</span> <span class="fu">apply</span>(grid[, <span class="fu">c</span>(<span class="st">"prob_acceptance"</span>, <span class="st">"prob_rejection"</span>, <span class="st">"prob_negotiation"</span>)], <span class="dv">1</span>, <span class="cf">function</span>(row) {</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">"Acceptance"</span>, <span class="st">"Rejection"</span>, <span class="st">"Negotiation"</span>)[<span class="fu">which.max</span>(row)]</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(grid)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate surface</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>surface <span class="ot">&lt;-</span> <span class="fu">response_surface</span>()</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot response regions</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(surface, <span class="fu">aes</span>(<span class="at">x =</span> importance, <span class="at">y =</span> trust, <span class="at">fill =</span> most_likely)) <span class="sc">+</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Acceptance"</span> <span class="ot">=</span> <span class="st">"#4CAF50"</span>, </span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Rejection"</span> <span class="ot">=</span> <span class="st">"#F44336"</span>,</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Negotiation"</span> <span class="ot">=</span> <span class="st">"#FF9800"</span>)) <span class="sc">+</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Response Surface: Request Importance × Relationship Trust"</span>,</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Request Importance (0 = trivial, 1 = critical)"</span>,</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Relationship Trust (0 = none, 1 = complete)"</span>,</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Predicted Response"</span>) <span class="sc">+</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.3</span>, <span class="at">y =</span> <span class="fl">0.8</span>, <span class="at">label =</span> <span class="st">"Negotiate or</span><span class="sc">\n</span><span class="st">Accept"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.7</span>, <span class="at">y =</span> <span class="fl">0.2</span>, <span class="at">label =</span> <span class="st">"Reject"</span>, <span class="at">size =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="pre-mortem-anticipating-negative-responses" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="pre-mortem-anticipating-negative-responses"><span class="header-section-number">12.6</span> Pre-Mortem: Anticipating Negative Responses</h2>
+<p>A pre-mortem is a structured technique for anticipating failure before it occurs <span class="citation" data-cites="klein2007performing">Klein (<a href="references.html#ref-klein2007performing" role="doc-biblioref">2007</a>)</span>. Applied to response prediction, the pre-mortem asks: <strong>“It is 24 hours after the conversation. It went badly. What happened?”</strong></p>
+<p>The pre-mortem forces us to:</p>
+<ol type="1">
+<li><strong>Imagine specific negative responses</strong>: not just “it might go wrong” but “Jordan felt blindsided and said no in front of the team.”</li>
+<li><strong>Trace the causal path</strong>: what features of the stimulus, the person, the situation, and the relationship produced this outcome?</li>
+<li><strong>Identify preconditions</strong>: what would need to be true for this negative outcome to occur?</li>
+<li><strong>Design mitigations</strong>: what could be changed about the stimulus, the timing, the medium, or the preparation to reduce the risk?</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Structured pre-mortem template</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>premortem <span class="ot">&lt;-</span> <span class="cf">function</span>(stimulus, person_model, situation_model, relation_model) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Enumerate failure modes</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  failure_modes <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">rejection =</span> <span class="fu">list</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">scenario =</span> <span class="st">"The person says no, and the conversation ends."</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">preconditions =</span> <span class="fu">c</span>(<span class="st">"Request is too large"</span>, </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Timing is bad"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Person feels pressured"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">escalation =</span> <span class="fu">list</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">scenario =</span> <span class="st">"The person responds with anger or resentment beyond the stimulus."</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">preconditions =</span> <span class="fu">c</span>(<span class="st">"Sensitive history is triggered"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Person is already stressed"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Identity is threatened"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">withdrawal =</span> <span class="fu">list</span>(</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">scenario =</span> <span class="st">"The person disengages. Future communication becomes harder."</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">preconditions =</span> <span class="fu">c</span>(<span class="st">"Person feels unheard"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Power imbalance is too large"</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"No face-saving exit"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># For each failure mode, assess likelihood given current models</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (mode_name <span class="cf">in</span> <span class="fu">names</span>(failure_modes)) {</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    mode <span class="ot">&lt;-</span> failure_modes[[mode_name]]</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Count how many preconditions are present</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    preconditions_met <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(mode<span class="sc">$</span>preconditions, <span class="cf">function</span>(pc) {</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>      <span class="co"># In practice, check against model data</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Here we return a placeholder</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">return</span>(<span class="cn">NA</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    }), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    mode<span class="sc">$</span>risk_level <span class="ot">&lt;-</span> <span class="cf">if</span> (preconditions_met <span class="sc">&gt;=</span> <span class="dv">2</span>) {</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">"HIGH"</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (preconditions_met <span class="sc">==</span> <span class="dv">1</span>) {</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">"MODERATE"</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>      <span class="st">"LOW"</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"Failure mode:"</span>, mode_name, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Scenario:"</span>, mode<span class="sc">$</span>scenario, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Risk level:"</span>, mode<span class="sc">$</span>risk_level, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="worked-example-the-difficult-conversation" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="worked-example-the-difficult-conversation"><span class="header-section-number">12.7</span> Worked Example: The Difficult Conversation</h2>
+<p><strong>Scenario</strong>: Maya needs to tell her colleague David that his repeated lateness to team meetings is affecting the team’s workflow. She plans to raise it in a one-on-one conversation.</p>
+<p><strong>Stimulus Analysis:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Content</td>
+<td>Request to arrive on time to meetings</td>
+</tr>
+<tr class="even">
+<td>Framing</td>
+<td>Could be framed as “this affects the team” or “I need your help”</td>
+</tr>
+<tr class="odd">
+<td>Timing</td>
+<td>Beginning of one-on-one (bracketed by other topics)</td>
+</tr>
+<tr class="even">
+<td>Medium</td>
+<td>Face-to-face, private</td>
+</tr>
+<tr class="odd">
+<td>Relationship context</td>
+<td>Generally positive but David is sensitive to criticism</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Person Model for David:</strong> - Motivation: wants to be seen as competent and committed - Constraint: has back-to-back meetings before team meetings (logistical issue) - Habit: has been late for months — it has become routine - Identity: sees self as a dedicated, hardworking team member - Typical response to feedback: defensive deflection (“It’s not my fault, the meetings before always run over”)</p>
+<p><strong>Response Predictions:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Response prediction for a difficult conversation</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>david <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># For each possible framing</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">direct_criticism =</span> <span class="fu">list</span>(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">acceptance =</span> <span class="fl">0.05</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">rejection =</span> <span class="fl">0.35</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">deflection =</span> <span class="fl">0.40</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">negotiation =</span> <span class="fl">0.05</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">escalation =</span> <span class="fl">0.10</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">withdrawal =</span> <span class="fl">0.05</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">collaborative_request =</span> <span class="fu">list</span>(</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">acceptance =</span> <span class="fl">0.20</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">rejection =</span> <span class="fl">0.15</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">deflection =</span> <span class="fl">0.30</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">negotiation =</span> <span class="fl">0.20</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">escalation =</span> <span class="fl">0.05</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">withdrawal =</span> <span class="fl">0.10</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">problem_solving =</span> <span class="fu">list</span>(</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">acceptance =</span> <span class="fl">0.25</span>,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">rejection =</span> <span class="fl">0.10</span>,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">deflection =</span> <span class="fl">0.15</span>,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">negotiation =</span> <span class="fl">0.35</span>,</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">escalation =</span> <span class="fl">0.05</span>,</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">withdrawal =</span> <span class="fl">0.10</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate each framing</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>framings <span class="ot">&lt;-</span> <span class="fu">names</span>(david)</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> framings) {</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  probs <span class="ot">&lt;-</span> <span class="fu">unlist</span>(david[[f]])</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  most_likely <span class="ot">&lt;-</span> <span class="fu">names</span>(<span class="fu">which.max</span>(probs))</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Simple confidence: how concentrated is the distribution?</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  confidence <span class="ot">&lt;-</span> <span class="fu">max</span>(probs) <span class="sc">-</span> <span class="fu">sort</span>(probs, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">2</span>]</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Framing:"</span>, f, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"  Most likely response:"</span>, most_likely, </span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sprintf</span>(<span class="st">"(%.0f%%)"</span>, <span class="fu">max</span>(probs) <span class="sc">*</span> <span class="dv">100</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"  Key risk:"</span>, <span class="fu">names</span>(<span class="fu">which</span>(probs <span class="sc">&gt;</span> <span class="fl">0.15</span> <span class="sc">&amp;</span> <span class="fu">names</span>(probs) <span class="sc">!=</span> most_likely)), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">max</span>(probs) <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Confidence: HIGH</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">max</span>(probs) <span class="sc">&gt;</span> <span class="fl">0.3</span>) {</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Confidence: MODERATE</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Confidence: LOW (multiple plausible responses)</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="co"># Pre-mortem analysis for the best framing (problem-solving)</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== PRE-MORTEM: Problem-Solving Framing ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"It went badly. Why?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"1. David still deflected because defensiveness is a strong habit.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"2. David felt the collaborative framing was manipulative — 'pretending to be nice while criticizing.'</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"3. David escalated by bringing up Maya's own lateness last month.</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Mitigations:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"- Acknowledge the structural constraint first: 'I know your meetings before this one run late.'</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"- Own the framing explicitly: 'I want to raise something difficult, and I want to do it in a way that's fair to you.'</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"- Offer concrete help: 'Can we shift the team meeting 15 minutes? Or can I talk to your manager about the scheduling?'</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Recommended approach</strong>: Use the problem-solving framing, but lead with explicit acknowledgment of David’s structural constraint. This addresses the deflection precondition (it’s harder to deflect when the constraint is already named) and preserves David’s identity (he is not being attacked, he is being helped).</p>
+</section>
+<section id="iterative-refinement-how-responses-update-predictions" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="iterative-refinement-how-responses-update-predictions"><span class="header-section-number">12.8</span> Iterative Refinement: How Responses Update Predictions</h2>
+<p>Every response is data. When a predicted response does not occur, it is not a failure — it is an opportunity to update the models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Iterative model refinement based on observed responses</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>refine_prediction <span class="ot">&lt;-</span> <span class="cf">function</span>(prior_prediction,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                               observed_response,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                               <span class="at">model_type =</span> <span class="st">"person"</span>) {</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># prior_prediction: the response probabilities we predicted</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># observed_response: the actual response that occurred</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># model_type: which model to update (person, situation, or relation)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate prediction error</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  actual <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">length</span>(prior_prediction))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  actual[<span class="fu">which</span>(<span class="fu">names</span>(prior_prediction) <span class="sc">==</span> observed_response)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  error <span class="ot">&lt;-</span> actual <span class="sc">-</span> prior_prediction</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Update: adjust dimension weights based on error</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># If we were overconfident in a prediction that didn't occur,</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># we should reduce weight on the dimensions that drove that prediction</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Prediction error by response type:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(error)) {</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"  %s: %+.2f</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">names</span>(error)[i], error[i]))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Learning signal</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (observed_response <span class="sc">==</span> <span class="st">"deflection"</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>      prior_prediction[<span class="st">"acceptance"</span>] <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Learning: We overestimated acceptance. Possible reasons:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"- We underestimated the person's sensitivity to the topic</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"- We underestimated the person's avoidance habits</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"- We overestimated the relationship safety</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"Action: Update relation model trust score downward.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Return updated model (simplified)</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  updated_model <span class="ot">&lt;-</span> prior_prediction <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> error</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  updated_model <span class="ot">&lt;-</span> <span class="fu">pmax</span>(updated_model, <span class="fl">0.01</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  updated_model <span class="ot">&lt;-</span> updated_model <span class="sc">/</span> <span class="fu">sum</span>(updated_model)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(updated_model)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The iterative cycle — predict, observe, update — is the engine of improved response prediction. With each interaction, the models become more calibrated to the specific person, situation, and relationship. The best predictors are not those who never make mistakes, but those who learn fastest from their errors.</p>
+</section>
+<section id="summary" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.9</span> Summary</h2>
+<p>Response prediction is the practical art of anticipating how specific messages will land. By analyzing the stimulus features, the recipient’s person model, the situation context, and the relationship dynamics, we can map the likely response surface and prepare for multiple contingencies. The pre-mortem technique provides a structured way to anticipate negative responses before they occur, and iterative refinement ensures that each interaction improves the next prediction. Mastery of response prediction is what separates effective communicators — who shape their messages based on anticipated reception — from those who merely broadcast and hope.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-klein2007performing" class="csl-entry" role="listitem">
+Klein, Gary. 2007. <span>“Performing a Project Premortem.”</span> <em>Harvard Business Review</em> 85 (9): 18–19.
+</div>
+<div id="ref-rothman2006shaping" class="csl-entry" role="listitem">
+Rothman, Alexander J., and Peter Salovey. 2006. <span>“The Shaping of Attitudes and Behavior.”</span> <em>Health Psychology</em> 25 (1): 1–8.
+</div>
+<div id="ref-skinner1953science" class="csl-entry" role="listitem">
+Skinner, B. F. 1953. <em>Science and Human Behavior</em>. Free Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch10-behavior-prediction.html" class="pagination-link" aria-label="Chapter 10 — Behavior Prediction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch12-risk-prediction.html" class="pagination-link" aria-label="Chapter 12 — Risk Prediction">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

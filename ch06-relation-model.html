@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Relation Model Template – Human Modeling and Intervention Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch07-position-audit.html" rel="next">
+<link href="./ch05-situation-model.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch04-person-model.html">Part II — Core Models</a></li><li class="breadcrumb-item"><a href="./ch06-relation-model.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Human Modeling and Intervention Tools</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Modeling Human Interaction</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-theory-to-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — From Theory to Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-evidence-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Evidence, Uncertainty, and Model Updating</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-modeling-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — The Human Interaction Modeling Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Core Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-person-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Person Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-situation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-relation-model.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Diagnostic Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-position-audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-trust-boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-conflict-attraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Conflict and Attraction Diagnostic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Prediction Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-behavior-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-response-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-risk-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Intervention Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-self-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-playbook-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-ethical-intervention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Human Interaction Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-interaction-logs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-intelligence-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-toolkit-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-relation-model" id="toc-sec-relation-model" class="nav-link active" data-scroll-target="#sec-relation-model"><span class="header-section-number">7.1</span> Overview</a></li>
+  <li><a href="#the-seven-dimensions" id="toc-the-seven-dimensions" class="nav-link" data-scroll-target="#the-seven-dimensions"><span class="header-section-number">7.2</span> The Seven Dimensions</a>
+  <ul class="collapse">
+  <li><a href="#role" id="toc-role" class="nav-link" data-scroll-target="#role"><span class="header-section-number">7.2.1</span> Role</a></li>
+  <li><a href="#distance" id="toc-distance" class="nav-link" data-scroll-target="#distance"><span class="header-section-number">7.2.2</span> Distance</a></li>
+  <li><a href="#trust" id="toc-trust" class="nav-link" data-scroll-target="#trust"><span class="header-section-number">7.2.3</span> Trust</a></li>
+  <li><a href="#dependency" id="toc-dependency" class="nav-link" data-scroll-target="#dependency"><span class="header-section-number">7.2.4</span> Dependency</a></li>
+  <li><a href="#exchange" id="toc-exchange" class="nav-link" data-scroll-target="#exchange"><span class="header-section-number">7.2.5</span> Exchange</a></li>
+  <li><a href="#expectation" id="toc-expectation" class="nav-link" data-scroll-target="#expectation"><span class="header-section-number">7.2.6</span> Expectation</a></li>
+  <li><a href="#future" id="toc-future" class="nav-link" data-scroll-target="#future"><span class="header-section-number">7.2.7</span> Future</a></li>
+  </ul></li>
+  <li><a href="#template-structure" id="toc-template-structure" class="nav-link" data-scroll-target="#template-structure"><span class="header-section-number">7.3</span> Template Structure</a>
+  <ul class="collapse">
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization"><span class="header-section-number">7.3.1</span> Visualization</a></li>
+  </ul></li>
+  <li><a href="#worked-example-modeling-a-workplace-relationship" id="toc-worked-example-modeling-a-workplace-relationship" class="nav-link" data-scroll-target="#worked-example-modeling-a-workplace-relationship"><span class="header-section-number">7.4</span> Worked Example: Modeling a Workplace Relationship</a>
+  <ul class="collapse">
+  <li><a href="#what-the-relation-model-reveals" id="toc-what-the-relation-model-reveals" class="nav-link" data-scroll-target="#what-the-relation-model-reveals"><span class="header-section-number">7.4.1</span> What the Relation Model Reveals</a></li>
+  </ul></li>
+  <li><a href="#triadic-effects" id="toc-triadic-effects" class="nav-link" data-scroll-target="#triadic-effects"><span class="header-section-number">7.5</span> Triadic Effects</a></li>
+  <li><a href="#common-pitfalls" id="toc-common-pitfalls" class="nav-link" data-scroll-target="#common-pitfalls"><span class="header-section-number">7.6</span> Common Pitfalls</a>
+  <ul class="collapse">
+  <li><a href="#dyadic-reductionism" id="toc-dyadic-reductionism" class="nav-link" data-scroll-target="#dyadic-reductionism"><span class="header-section-number">7.6.1</span> Dyadic Reductionism</a></li>
+  <li><a href="#static-trust-assumptions" id="toc-static-trust-assumptions" class="nav-link" data-scroll-target="#static-trust-assumptions"><span class="header-section-number">7.6.2</span> Static Trust Assumptions</a></li>
+  <li><a href="#symmetry-bias" id="toc-symmetry-bias" class="nav-link" data-scroll-target="#symmetry-bias"><span class="header-section-number">7.6.3</span> Symmetry Bias</a></li>
+  <li><a href="#neglecting-the-future" id="toc-neglecting-the-future" class="nav-link" data-scroll-target="#neglecting-the-future"><span class="header-section-number">7.6.4</span> Neglecting the Future</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">7.7</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch04-person-model.html">Part II — Core Models</a></li><li class="breadcrumb-item"><a href="./ch06-relation-model.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></h1>
+<p class="subtitle lead">Chapter 6 — Modeling Role, Distance, Trust, Dependency, Exchange, Expectation, and Future</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-relation-model" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-relation-model"><span class="header-section-number">7.1</span> Overview</h2>
+<p>Persons act within situations, but the most important feature of any situation is <em>other people</em>. The <strong>relation model</strong> captures the dynamics between two (or more) individuals — the relational field in which person and situation meet. It bridges the person model (who each party is) and the situation model (what the context is) by answering: <em>what is the nature of the connection between these people, and how does it shape their interaction?</em></p>
+<p>Relationships are the primary medium through which human modeling matters for intervention. A model of Maria that does not capture her relationship with her VP is incomplete; a situation model of the quarterly review that omits the two-year history between them is blind to the most important dynamics. The relation model provides the temporal and relational resolution that pure person and situation models lack.</p>
+<p>The study of interpersonal relationships has a deep empirical foundation. <span class="citation" data-cites="thibaut1959">Thibaut and Kelley (<a href="references.html#ref-thibaut1959" role="doc-biblioref">1959</a>)</span> laid the groundwork with interdependence theory, showing that relationships are characterized by the degree to which partners influence each other’s outcomes. <span class="citation" data-cites="kelley1983analyzing">Kelley et al. (<a href="references.html#ref-kelley1983analyzing" role="doc-biblioref">1983</a>)</span> extended this into a comprehensive framework for analyzing close relationships. <span class="citation" data-cites="fiske1991">Fiske (<a href="references.html#ref-fiske1991" role="doc-biblioref">1991</a>)</span> identified four elementary forms of human relations (communal sharing, authority ranking, equality matching, market pricing) that recur across cultures. More recently, <span class="citation" data-cites="gottman1999">Gottman (<a href="references.html#ref-gottman1999" role="doc-biblioref">1999</a>)</span> demonstrated that relational dynamics — particularly patterns of positive and negative interaction — can be quantified and used to predict relationship outcomes with remarkable accuracy.</p>
+<p>Our template synthesizes these traditions into seven practically useful dimensions: Role, Distance, Trust, Dependency, Exchange, Expectation, and Future.</p>
+</section>
+<section id="the-seven-dimensions" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="the-seven-dimensions"><span class="header-section-number">7.2</span> The Seven Dimensions</h2>
+<section id="role" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="role"><span class="header-section-number">7.2.1</span> Role</h3>
+<p>Role captures the <strong>formal and informal positions</strong> that two people occupy relative to each other. Roles can be formally defined (manager-subordinate, doctor-patient, teacher-student) or informally negotiated (mentor-mentee, ally-rival, supporter-supported). Every relationship involves multiple roles that shift across contexts.</p>
+<p><strong>Why role matters.</strong> Roles carry scripts — expectations about behavior, communication, and decision rights that are activated implicitly when the role relationship is salient. A manager and subordinate who are also friends must navigate the tension between the hierarchical script (manager decides) and the egalitarian script (friends negotiate). Role conflict — when two role scripts prescribe incompatible behaviors — is a primary source of relational stress.</p>
+<p><strong>Assessment questions for role:</strong> - What are the formal role definitions between these two? - What informal roles have emerged over time? - Are there role conflicts (contradictory expectations from different roles)? - How rigid or flexible are the role boundaries?</p>
+</section>
+<section id="distance" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="distance"><span class="header-section-number">7.2.2</span> Distance</h3>
+<p>Distance captures <strong>emotional and psychological proximity</strong> between two people. Close distance involves intimacy, self-disclosure, emotional accessibility, and a sense of mutual understanding. Distant relationships are formal, guarded, and emotionally contained. Distance is not inherently good or bad — healthy relationships require appropriate distance for their context.</p>
+<p><strong>Why distance matters.</strong> Distance determines what can be communicated and how. Close relationships tolerate direct feedback, vulnerability, and repair attempts after conflict. Distant relationships require diplomacy, circumspection, and careful management of face. Interventions that work in close relationships (direct confrontation, emotional expression) can damage distant ones <span class="citation" data-cites="altman1973social">(<a href="references.html#ref-altman1973social" role="doc-biblioref">Altman and Taylor 1973</a>)</span>.</p>
+<p><strong>Assessment questions for distance:</strong> - How much personal information do they share with each other? - How comfortable are they with emotional expression? - How quickly do they repair after conflict? - What is the balance of positive and negative interactions?</p>
+</section>
+<section id="trust" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="trust"><span class="header-section-number">7.2.3</span> Trust</h3>
+<p>Trust captures <strong>confidence in the other person’s reliability and goodwill</strong>. <span class="citation" data-cites="mayer1995">Mayer et al. (<a href="references.html#ref-mayer1995" role="doc-biblioref">1995</a>)</span> defined trust as the willingness to be vulnerable to another party based on expectations of their behavior, and identified three dimensions: ability (competence), benevolence (caring), and integrity (honesty). Trust is built incrementally through repeated interactions and can be destroyed by a single violation.</p>
+<p><strong>Why trust matters.</strong> Trust reduces transaction costs. When trust is high, communication is efficient, coordination is smooth, and people give each other the benefit of the doubt. When trust is low, every interaction requires verification, documentation, and protective measures. <span class="citation" data-cites="gambetta2000can">Gambetta (<a href="references.html#ref-gambetta2000can" role="doc-biblioref">2000</a>)</span> described trust as the cognitive shortcut that makes social cooperation possible.</p>
+<p><strong>Assessment questions for trust:</strong> - Does each party believe the other is competent in relevant domains? - Does each party believe the other has good intentions toward them? - Does each party believe the other will keep their word? - What is the trust history: built consistently, recently damaged, chronically low?</p>
+</section>
+<section id="dependency" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="dependency"><span class="header-section-number">7.2.4</span> Dependency</h3>
+<p>Dependency captures <strong>what each party needs from the other</strong> and how asymmetrical those needs are. Dependency can be material (resources, information, access), social (validation, belonging, status), or emotional (support, comfort, security). <span class="citation" data-cites="kelley1983analyzing">Kelley et al. (<a href="references.html#ref-kelley1983analyzing" role="doc-biblioref">1983</a>)</span> identified dependence as the central structural feature of relationships: the more one party depends on the other for valued outcomes, the more power the other has.</p>
+<p><strong>Why dependency matters.</strong> Asymmetric dependency creates power imbalances that shape all other relational dimensions. The more dependent party must manage impressions, suppress dissatisfaction, and accommodate the preferences of the less dependent party. High mutual dependency (interdependence) produces stable, committed relationships. Low mutual dependency produces fragile relationships that dissolve under stress.</p>
+<p><strong>Assessment questions for dependency:</strong> - What does each party need from the other? - How substitutable are these resources (could they get them elsewhere)? - Is the dependency symmetric or asymmetric? - What happens if the dependency is not met?</p>
+</section>
+<section id="exchange" class="level3" data-number="7.2.5">
+<h3 data-number="7.2.5" class="anchored" data-anchor-id="exchange"><span class="header-section-number">7.2.5</span> Exchange</h3>
+<p>Exchange captures <strong>what is being traded</strong> in the relationship. Social exchange theory frames relationships as ongoing exchanges of valued resources: information, support, status, money, services, affection, respect <span class="citation" data-cites="homans1958social">(<a href="references.html#ref-homans1958social" role="doc-biblioref">Homans 1958</a>)</span>. Exchange can be immediate (explicit reciprocity) or long-term (generalized reciprocity over time), and can be symmetrical or asymmetrical.</p>
+<p><strong>Why exchange matters.</strong> People monitor the fairness of exchanges. Perceived inequity — when one party feels they are giving more than they receive — is a primary driver of relationship dissatisfaction <span class="citation" data-cites="walster1978equity">(<a href="references.html#ref-walster1978equity" role="doc-biblioref">Walster et al. 1978</a>)</span>. However, the currency of exchange varies by relationship type: friends trade emotional support, colleagues trade information and access, romantic partners trade intimacy and commitment. Applying the wrong exchange metric leads to misattributions about fairness.</p>
+<p><strong>Assessment questions for exchange:</strong> - What resources are being exchanged? - Is the exchange balanced or imbalanced? - Do both parties perceive the exchange as fair? - Is the exchange immediate (tit-for-tat) or long-term (generalized reciprocity)?</p>
+</section>
+<section id="expectation" class="level3" data-number="7.2.6">
+<h3 data-number="7.2.6" class="anchored" data-anchor-id="expectation"><span class="header-section-number">7.2.6</span> Expectation</h3>
+<p>Expectation captures <strong>what each party anticipates from the other</strong> — both in terms of future behavior and ongoing relational obligations. Expectations are shaped by past interactions, cultural scripts, role definitions, and personal history. Some expectations are explicit (“I expect you to complete this by Friday”) while others are implicit and only discovered when violated (“I expected you to defend me in that meeting”).</p>
+<p><strong>Why expectations matter.</strong> Unmet expectations — especially implicit ones — are the most common source of relational conflict. The violation is not just about the failed behavior but about the meaning: “if you cared, you would have known what I needed.” <span class="citation" data-cites="burgoon1993interpersonal">Burgoon (<a href="references.html#ref-burgoon1993interpersonal" role="doc-biblioref">1993</a>)</span> developed expectancy violations theory to explain how unexpected behaviors are interpreted as signals about the relationship itself.</p>
+<p><strong>Assessment questions for expectations:</strong> - What does each party expect from the other? - Which expectations have been explicitly communicated? - Which expectations are implicit (and likely to cause conflict when violated)? - How aligned are the two parties’ expectations?</p>
+</section>
+<section id="future" class="level3" data-number="7.2.7">
+<h3 data-number="7.2.7" class="anchored" data-anchor-id="future"><span class="header-section-number">7.2.7</span> Future</h3>
+<p>Future captures the <strong>trajectory and potential</strong> of the relationship — where it has been, where it is going, and how both parties feel about that trajectory. Relationships have life cycles: formation, maintenance, deterioration, repair, dissolution <span class="citation" data-cites="levinger1983development">(<a href="references.html#ref-levinger1983development" role="doc-biblioref">Levinger 1983</a>)</span>. Each phase has different dynamics, risks, and intervention opportunities.</p>
+<p><strong>Why future matters.</strong> The anticipated future of a relationship shapes present behavior. People invest more in relationships they expect to continue, tolerate more from relationships they expect to improve, and disengage from relationships they see as declining. The future dimension captures both the objective trajectory and each party’s subjective feelings about it.</p>
+<p><strong>Assessment questions for future:</strong> - How long is this relationship expected to continue? - Is the relationship strengthening, stable, or deteriorating? - Do both parties want the same future for this relationship? - What events could change the trajectory?</p>
+</section>
+</section>
+<section id="template-structure" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="template-structure"><span class="header-section-number">7.3</span> Template Structure</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Relation Model Template Structure</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>relation_model <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">id =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                           <span class="at">label =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                           <span class="at">person_a_id =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                           <span class="at">person_b_id =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                           <span class="at">created =</span> <span class="fu">Sys.Date</span>(),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                           <span class="at">updated =</span> <span class="fu">Sys.Date</span>()) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">structure</span>(</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">metadata =</span> <span class="fu">list</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">id =</span> id,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> label,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">person_a =</span> person_a_id,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">person_b =</span> person_b_id,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">created =</span> created,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="at">updated =</span> updated,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">version =</span> <span class="st">"1.0"</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">role =</span> <span class="fu">list</span>(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">formal_a_to_b =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">formal_b_to_a =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="at">informal_a_to_b =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="at">informal_b_to_a =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">conflicts =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        <span class="at">flexibility =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),    <span class="co"># 0-1 rigidity of role boundaries</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      <span class="at">distance =</span> <span class="fu">list</span>(</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="at">emotional_proximity =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),  <span class="co"># 0-1 (0=distant, 1=very close)</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">self_disclosure =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),      <span class="co"># 0-1</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="at">comfort_with_conflict =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="co"># 0-1</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="at">positivity_ratio =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),     <span class="co"># ratio of positive:negative interactions</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>      <span class="at">trust =</span> <span class="fu">list</span>(</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">ability_a_to_b =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),      <span class="co"># 0-1 competence trust</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">ability_b_to_a =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        <span class="at">benevolence_a_to_b =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),  <span class="co"># 0-1 goodwill trust</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="at">benevolence_b_to_a =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="at">integrity_a_to_b =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),    <span class="co"># 0-1 honesty trust</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        <span class="at">integrity_b_to_a =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>        <span class="at">violations =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        <span class="at">repair_attempts =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>      <span class="at">dependency =</span> <span class="fu">list</span>(</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        <span class="at">a_needs_from_b =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        <span class="at">b_needs_from_a =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="at">asymmetry =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),          <span class="co"># 0-1 (0=equal, 1=complete asymmetry)</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>        <span class="at">substitutability =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),   <span class="co"># 0-1 (0=irreplaceable, 1=easy substitute)</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>      <span class="at">exchange =</span> <span class="fu">list</span>(</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>        <span class="at">resources_a_to_b =</span> <span class="fu">list</span>(),</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>        <span class="at">resources_b_to_a =</span> <span class="fu">list</span>(),</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>        <span class="at">balance =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),            <span class="co"># -1 to +1 (negative = A gives more)</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        <span class="at">fairness_perception_a =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="co"># 0-1</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>        <span class="at">fairness_perception_b =</span> <span class="fu">numeric</span>(<span class="dv">0</span>), <span class="co"># 0-1</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>        <span class="at">reciprocity_type =</span> <span class="fu">character</span>(<span class="dv">0</span>), <span class="co"># "immediate" or "generalized"</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>      <span class="at">expectation =</span> <span class="fu">list</span>(</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>        <span class="at">a_expects_of_b =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>        <span class="at">b_expects_of_a =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>        <span class="at">alignment =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),          <span class="co"># 0-1 expectation alignment</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>        <span class="at">violation_history =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">future =</span> <span class="fu">list</span>(</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>        <span class="at">trajectory =</span> <span class="fu">character</span>(<span class="dv">0</span>),       <span class="co"># strengthening, stable, deteriorating</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>        <span class="at">a_desired_trajectory =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>        <span class="at">b_desired_trajectory =</span> <span class="fu">character</span>(<span class="dv">0</span>),</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>        <span class="at">commitment =</span> <span class="fu">numeric</span>(<span class="dv">0</span>),         <span class="co"># 0-1 per party</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>        <span class="at">phase =</span> <span class="fu">character</span>(<span class="dv">0</span>),            <span class="co"># formation, maintenance, deterioration,</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>                                         <span class="co"># repair, dissolution</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>        <span class="at">last_updated =</span> <span class="fu">Sys.Date</span>()</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">class =</span> <span class="st">"relation_model"</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper function to print a relation model summary</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>print.relation_model <span class="ot">&lt;-</span> <span class="cf">function</span>(x, ...) {</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Relation Model:"</span>, x<span class="sc">$</span>metadata<span class="sc">$</span>label, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Parties:"</span>, x<span class="sc">$</span>metadata<span class="sc">$</span>person_a, <span class="st">"↔"</span>, x<span class="sc">$</span>metadata<span class="sc">$</span>person_b, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Phase:"</span>, x<span class="sc">$</span>future<span class="sc">$</span>phase, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Last Updated:"</span>, x<span class="sc">$</span>metadata<span class="sc">$</span>updated, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Distance:"</span>, <span class="fu">round</span>(x<span class="sc">$</span>distance<span class="sc">$</span>emotional_proximity, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Trust (A→B):"</span>, <span class="fu">round</span>(<span class="fu">c</span>(x<span class="sc">$</span>trust<span class="sc">$</span>ability_a_to_b,</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>                              x<span class="sc">$</span>trust<span class="sc">$</span>benevolence_a_to_b,</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>                              x<span class="sc">$</span>trust<span class="sc">$</span>integrity_a_to_b), <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Trust (B→A):"</span>, <span class="fu">round</span>(<span class="fu">c</span>(x<span class="sc">$</span>trust<span class="sc">$</span>ability_b_to_a,</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>                              x<span class="sc">$</span>trust<span class="sc">$</span>benevolence_b_to_a,</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>                              x<span class="sc">$</span>trust<span class="sc">$</span>integrity_b_to_a), <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Dependency Asymmetry:"</span>, <span class="fu">round</span>(x<span class="sc">$</span>dependency<span class="sc">$</span>asymmetry, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Exchange Balance:"</span>, <span class="fu">round</span>(x<span class="sc">$</span>exchange<span class="sc">$</span>balance, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Expectation Alignment:"</span>, <span class="fu">round</span>(x<span class="sc">$</span>expectation<span class="sc">$</span>alignment, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Future Trajectory:"</span>, x<span class="sc">$</span>future<span class="sc">$</span>trajectory, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="visualization" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="visualization"><span class="header-section-number">7.3.1</span> Visualization</h3>
+<p>A relation model is best understood visually. Below is an R function that creates a standardized visualization of a relation model’s key dimensions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Relation model visualization</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>plot_relation_model <span class="ot">&lt;-</span> <span class="cf">function</span>(rm) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Extract key numeric metrics</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  metrics <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">dimension =</span> <span class="fu">c</span>(<span class="st">"Emotional</span><span class="sc">\n</span><span class="st">Proximity"</span>, <span class="st">"Trust: Ability"</span>, <span class="st">"Trust: Benevolence"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Trust: Integrity"</span>, <span class="st">"Dependency</span><span class="sc">\n</span><span class="st">Asymmetry"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Exchange</span><span class="sc">\n</span><span class="st">Balance"</span>, <span class="st">"Expectation</span><span class="sc">\n</span><span class="st">Alignment"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Commitment"</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">value =</span> <span class="fu">c</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      rm<span class="sc">$</span>distance<span class="sc">$</span>emotional_proximity,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mean</span>(<span class="fu">c</span>(rm<span class="sc">$</span>trust<span class="sc">$</span>ability_a_to_b, rm<span class="sc">$</span>trust<span class="sc">$</span>ability_b_to_a), <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mean</span>(<span class="fu">c</span>(rm<span class="sc">$</span>trust<span class="sc">$</span>benevolence_a_to_b, rm<span class="sc">$</span>trust<span class="sc">$</span>benevolence_b_to_a), <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mean</span>(<span class="fu">c</span>(rm<span class="sc">$</span>trust<span class="sc">$</span>integrity_a_to_b, rm<span class="sc">$</span>trust<span class="sc">$</span>integrity_b_to_a), <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      rm<span class="sc">$</span>dependency<span class="sc">$</span>asymmetry,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abs</span>(rm<span class="sc">$</span>exchange<span class="sc">$</span>balance),  <span class="co"># absolute imbalance</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      rm<span class="sc">$</span>expectation<span class="sc">$</span>alignment,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mean</span>(<span class="fu">c</span>(</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">ifelse</span>(rm<span class="sc">$</span>future<span class="sc">$</span>phase <span class="sc">==</span> <span class="st">"formation"</span>, <span class="fl">0.7</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>               <span class="fu">ifelse</span>(rm<span class="sc">$</span>future<span class="sc">$</span>phase <span class="sc">==</span> <span class="st">"maintenance"</span>, <span class="fl">0.8</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">ifelse</span>(rm<span class="sc">$</span>future<span class="sc">$</span>phase <span class="sc">==</span> <span class="st">"deterioration"</span>, <span class="fl">0.3</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>                             <span class="fu">ifelse</span>(rm<span class="sc">$</span>future<span class="sc">$</span>phase <span class="sc">==</span> <span class="st">"repair"</span>, <span class="fl">0.5</span>, <span class="fl">0.2</span>)))),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">ifelse</span>(rm<span class="sc">$</span>future<span class="sc">$</span>commitment <span class="sc">&gt;</span> <span class="dv">0</span>, rm<span class="sc">$</span>future<span class="sc">$</span>commitment, <span class="fl">0.5</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      ), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="fu">c</span>(<span class="st">"Strength"</span>, <span class="st">"Trust"</span>, <span class="st">"Trust"</span>, <span class="st">"Trust"</span>,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Risk"</span>, <span class="st">"Risk"</span>, <span class="st">"Alignment"</span>, <span class="st">"Strength"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Color the bars by type</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(metrics, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(dimension, value),</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>                      <span class="at">y =</span> value, <span class="at">fill =</span> type)) <span class="sc">+</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="fl">0.7</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_flip</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Strength"</span> <span class="ot">=</span> <span class="st">"#2E86AB"</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">"Trust"</span> <span class="ot">=</span> <span class="st">"#A23B72"</span>,</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">"Risk"</span> <span class="ot">=</span> <span class="st">"#F18F01"</span>,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">"Alignment"</span> <span class="ot">=</span> <span class="st">"#6A994E"</span>)) <span class="sc">+</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(<span class="st">"Relation Model:"</span>, rm<span class="sc">$</span>metadata<span class="sc">$</span>label),</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>         <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">"Phase:"</span>, rm<span class="sc">$</span>future<span class="sc">$</span>phase,</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"| Trajectory:"</span>, rm<span class="sc">$</span>future<span class="sc">$</span>trajectory),</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Score (0-1)"</span>,</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>         <span class="at">fill =</span> <span class="st">"Category"</span>) <span class="sc">+</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a sample visualization with a constructed relation model</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co"># between Maria (from Chapter 4) and her VP</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>maria_vp <span class="ot">&lt;-</span> <span class="fu">relation_model</span>(</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">"REL-001"</span>,</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="st">"Maria – VP Relationship"</span>,</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_a_id =</span> <span class="st">"CASE-002"</span>,</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_b_id =</span> <span class="st">"VP-001"</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>distance<span class="sc">$</span>emotional_proximity <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>distance<span class="sc">$</span>self_disclosure <span class="ot">&lt;-</span> <span class="fl">0.15</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>distance<span class="sc">$</span>positivity_ratio <span class="ot">&lt;-</span> <span class="fl">0.6</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>trust<span class="sc">$</span>ability_a_to_b <span class="ot">&lt;-</span> <span class="fl">0.85</span>    <span class="co"># Maria trusts VP's competence</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>trust<span class="sc">$</span>ability_b_to_a <span class="ot">&lt;-</span> <span class="fl">0.70</span>    <span class="co"># VP trusts Maria's competence</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>trust<span class="sc">$</span>benevolence_a_to_b <span class="ot">&lt;-</span> <span class="fl">0.30</span> <span class="co"># Maria unsure about VP's intentions</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>trust<span class="sc">$</span>benevolence_b_to_a <span class="ot">&lt;-</span> <span class="fl">0.40</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>trust<span class="sc">$</span>integrity_a_to_b <span class="ot">&lt;-</span> <span class="fl">0.50</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>trust<span class="sc">$</span>integrity_b_to_a <span class="ot">&lt;-</span> <span class="fl">0.60</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>dependency<span class="sc">$</span>asymmetry <span class="ot">&lt;-</span> <span class="fl">0.80</span>    <span class="co"># Maria depends much more on VP</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>dependency<span class="sc">$</span>substitutability <span class="ot">&lt;-</span> <span class="fl">0.20</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>exchange<span class="sc">$</span>balance <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.45</span>       <span class="co"># Maria feels she gives more</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>exchange<span class="sc">$</span>fairness_perception_a <span class="ot">&lt;-</span> <span class="fl">0.30</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>exchange<span class="sc">$</span>fairness_perception_b <span class="ot">&lt;-</span> <span class="fl">0.70</span>  <span class="co"># VP sees it differently</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>expectation<span class="sc">$</span>alignment <span class="ot">&lt;-</span> <span class="fl">0.40</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>future<span class="sc">$</span>trajectory <span class="ot">&lt;-</span> <span class="st">"deteriorating"</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>future<span class="sc">$</span>phase <span class="ot">&lt;-</span> <span class="st">"deterioration"</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>maria_vp<span class="sc">$</span>future<span class="sc">$</span>commitment <span class="ot">&lt;-</span> <span class="fl">0.35</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the visualization</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_relation_model</span>(maria_vp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06-relation-model_files/figure-html/relation-model-visualization-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Relation model visualization showing the seven dimensions between two parties.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="worked-example-modeling-a-workplace-relationship" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="worked-example-modeling-a-workplace-relationship"><span class="header-section-number">7.4</span> Worked Example: Modeling a Workplace Relationship</h2>
+<p>Let us now build a comprehensive relation model for Maria and her VP of Product, David, drawing on the person models from Chapter 4 and the situation models from Chapter 5.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete relation model: Maria ↔ David (VP of Product)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>rel <span class="ot">&lt;-</span> <span class="fu">relation_model</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">"REL-001"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="st">"Maria ↔ David (VP Product)"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_a_id =</span> <span class="st">"CASE-002"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_b_id =</span> <span class="st">"VP-001"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Role Dimension ---</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>role<span class="sc">$</span>formal_a_to_b <span class="ot">&lt;-</span> <span class="st">"direct report (Product Manager)"</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>role<span class="sc">$</span>formal_b_to_a <span class="ot">&lt;-</span> <span class="st">"manager (VP of Product)"</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>role<span class="sc">$</span>informal_a_to_b <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Maria sees David as a gatekeeper who"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"doesn't appreciate her expertise"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>role<span class="sc">$</span>informal_b_to_a <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"David sees Maria as technically strong"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"but politically difficult"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>role<span class="sc">$</span>conflicts <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Maria expects David to defend her work; David expects her to manage upward"</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"David expects deference; Maria expects respect for expertise"</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>role<span class="sc">$</span>flexibility <span class="ot">&lt;-</span> <span class="fl">0.2</span>  <span class="co"># very rigid role definitions</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Distance Dimension ---</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>distance<span class="sc">$</span>emotional_proximity <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>distance<span class="sc">$</span>self_disclosure <span class="ot">&lt;-</span> <span class="fl">0.15</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>distance<span class="sc">$</span>comfort_with_conflict <span class="ot">&lt;-</span> <span class="fl">0.20</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>distance<span class="sc">$</span>positivity_ratio <span class="ot">&lt;-</span> <span class="fl">0.40</span>  <span class="co"># more negative than positive</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Trust Dimension ---</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>ability_a_to_b <span class="ot">&lt;-</span> <span class="fl">0.75</span>   <span class="co"># Maria knows David is competent</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>ability_b_to_a <span class="ot">&lt;-</span> <span class="fl">0.70</span>   <span class="co"># David respects her technical skills</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>benevolence_a_to_b <span class="ot">&lt;-</span> <span class="fl">0.25</span>  <span class="co"># Maria doesn't trust David's motives</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>benevolence_b_to_a <span class="ot">&lt;-</span> <span class="fl">0.35</span>  <span class="co"># David sees her as difficult</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>integrity_a_to_b <span class="ot">&lt;-</span> <span class="fl">0.45</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>integrity_b_to_a <span class="ot">&lt;-</span> <span class="fl">0.55</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>trust<span class="sc">$</span>violations <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="st">"David overruled Maria's technical recommendation without"</span>,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        <span class="st">"consulting her in Q3"</span>),</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="st">"Maria escalated a decision to David's boss instead of"</span>,</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>        <span class="st">"discussing it with him first"</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Dependency Dimension ---</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>dependency<span class="sc">$</span>a_needs_from_b <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  <span class="st">"budget approval for projects"</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"political cover with executives"</span>,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="st">"career advancement opportunities"</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>dependency<span class="sc">$</span>b_needs_from_a <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  <span class="st">"project delivery on time"</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  <span class="st">"technical credibility with the team"</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"accurate status information"</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>dependency<span class="sc">$</span>asymmetry <span class="ot">&lt;-</span> <span class="fl">0.80</span>  <span class="co"># Maria is far more dependent</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>dependency<span class="sc">$</span>substitutability <span class="ot">&lt;-</span> <span class="fl">0.15</span>  <span class="co"># hard for both to replace each other</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Exchange Dimension ---</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>exchange<span class="sc">$</span>resources_a_to_b <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">information =</span> <span class="st">"detailed project status"</span>,</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">competence =</span> <span class="st">"technical problem-solving"</span>,</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">team_alignment =</span> <span class="st">"day-to-day management"</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>exchange<span class="sc">$</span>resources_b_to_a <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">authority =</span> <span class="st">"decision rights"</span>,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">protection =</span> <span class="st">"executive cover"</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">resources =</span> <span class="st">"budget allocation"</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>exchange<span class="sc">$</span>balance <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.55</span>  <span class="co"># Maria perceives significant inequity</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>exchange<span class="sc">$</span>fairness_perception_a <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>exchange<span class="sc">$</span>fairness_perception_b <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>exchange<span class="sc">$</span>reciprocity_type <span class="ot">&lt;-</span> <span class="st">"immediate"</span>  <span class="co"># tit-for-tat pattern</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Expectation Dimension ---</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>expectation<span class="sc">$</span>a_expects_of_b <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>  <span class="st">"defend my team's work in executive meetings"</span>,</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  <span class="st">"consult me before overriding technical decisions"</span>,</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  <span class="st">"give me credit for my team's achievements"</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>expectation<span class="sc">$</span>b_expects_of_a <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  <span class="st">"present bad news before it escalates"</span>,</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  <span class="st">"align with my decisions even when you disagree"</span>,</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>  <span class="st">"manage stakeholder relationships diplomatically"</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>expectation<span class="sc">$</span>alignment <span class="ot">&lt;-</span> <span class="fl">0.35</span>  <span class="co"># significant misalignment</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>expectation<span class="sc">$</span>violation_history <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>  <span class="st">"David did not defend the project in the Q3 review"</span>,</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Maria escalated concerns to the CTO without telling David"</span>,</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>  <span class="st">"David assigned a senior engineer to Maria's project without consulting her"</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Future Dimension ---</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>future<span class="sc">$</span>trajectory <span class="ot">&lt;-</span> <span class="st">"deteriorating"</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>future<span class="sc">$</span>a_desired_trajectory <span class="ot">&lt;-</span> <span class="st">"repair and improve"</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>future<span class="sc">$</span>b_desired_trajectory <span class="ot">&lt;-</span> <span class="st">"maintain professional distance"</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>future<span class="sc">$</span>commitment <span class="ot">&lt;-</span> <span class="fl">0.40</span>  <span class="co"># both are ambivalent</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>rel<span class="sc">$</span>future<span class="sc">$</span>phase <span class="ot">&lt;-</span> <span class="st">"deterioration"</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="co"># Display summary</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Relation Model: Maria ↔ David (VP Product) 
+Parties: CASE-002 ↔ VP-001 
+Phase: deterioration 
+Last Updated: 20572 
+
+Distance: 0.25 
+Trust (A→B): 0.75 0.25 0.45 
+Trust (B→A): 0.7 0.35 0.55 
+Dependency Asymmetry: 0.8 
+Exchange Balance: -0.55 
+Expectation Alignment: 0.35 
+Future Trajectory: deteriorating </code></pre>
+</div>
+</div>
+<section id="what-the-relation-model-reveals" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="what-the-relation-model-reveals"><span class="header-section-number">7.4.1</span> What the Relation Model Reveals</h3>
+<p>The relation model exposes the structural dynamics that neither the person model nor the situation model alone can capture:</p>
+<ol type="1">
+<li><p><strong>Asymmetric dependency drives most of the tension.</strong> Maria depends on David for budget, cover, and career advancement. David depends on Maria for delivery and technical credibility, but has other PMs who can provide those. This asymmetry gives David structural power that constrains Maria’s options.</p></li>
+<li><p><strong>Trust is fractured on benevolence but intact on ability.</strong> Both parties respect each other’s competence but doubt each other’s intentions. This is a particularly dangerous trust pattern because it means each interprets the other’s behavior as <em>deliberately</em> difficult (benevolence failure) rather than <em>accidentally</em> mistaken (ability failure).</p></li>
+<li><p><strong>Implicit expectations are misaligned.</strong> Maria expects advocacy and consultation; David expects alignment and deference. Neither expectation has been explicitly communicated. The quarterly review (Chapter 5, Situation B) is a collision course because both parties will evaluate the other against unmet, unstated standards.</p></li>
+<li><p><strong>The deteriorating trajectory creates a self-fulfilling prophecy.</strong> Maria expects the relationship to worsen, so she invests less, which worsens the relationship, which confirms her expectation. The absence of repair attempts is the most dangerous signal in the model.</p></li>
+</ol>
+</section>
+</section>
+<section id="triadic-effects" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="triadic-effects"><span class="header-section-number">7.5</span> Triadic Effects</h2>
+<p>Relationships do not exist in isolation. Third parties — people who are not part of the dyad but have relationships with one or both members — exert powerful influence on relational dynamics. <span class="citation" data-cites="simmel1950sociology">Simmel (<a href="references.html#ref-simmel1950sociology" role="doc-biblioref">1950</a>)</span> pioneered the study of triadic effects, showing that the addition of a third person fundamentally transforms dyadic dynamics.</p>
+<p><strong>Types of triadic effects relevant to relation modeling:</strong></p>
+<ul>
+<li><p><strong>Triangulation</strong>: A third party is drawn into a conflict between two people, creating alliances and coalitions. A trusted colleague who hears complaints from both Maria and David becomes a de facto mediator — or a source of escalation.</p></li>
+<li><p><strong>Audience effects</strong>: The presence of third parties (or anticipated third parties) changes how the dyad interacts. Maria and David behave differently in one-on-one meetings than in executive reviews because the psychological audience changes.</p></li>
+<li><p><strong>Network effects</strong>: The relationship between Maria and David is affected by their relationships with others. If Maria has a strong relationship with the CTO, that changes David’s assessment of her power. If David favors another PM, that changes Maria’s sense of equity.</p></li>
+<li><p><strong>Reputation effects</strong>: Third parties carry information between relationships. What David says about Maria to others shapes how others interact with her, creating indirect effects that feed back into the direct relationship.</p></li>
+</ul>
+<p><strong>Methodology for incorporating triadic effects:</strong> 1. Map all relevant third parties and their relationships to each dyad member 2. Identify which third parties are likely to be invoked or present in key interactions 3. Assess how each third party changes the power balance, trust landscape, and communication patterns 4. Model the minimum viable network — the smallest set of relationships needed to explain the target dynamics</p>
+</section>
+<section id="common-pitfalls" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="common-pitfalls"><span class="header-section-number">7.6</span> Common Pitfalls</h2>
+<section id="dyadic-reductionism" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="dyadic-reductionism"><span class="header-section-number">7.6.1</span> Dyadic Reductionism</h3>
+<p>The most common error in relation modeling is treating relationships as isolated dyads, ignoring the network of third parties, organizational context, and broader social structures that shape every relationship. A relation model that only includes the two parties is often dangerously incomplete.</p>
+</section>
+<section id="static-trust-assumptions" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="static-trust-assumptions"><span class="header-section-number">7.6.2</span> Static Trust Assumptions</h3>
+<p>Trust is dynamic. It is built incrementally and destroyed suddenly. A relation model with a trust dimension that has not been updated since the last violation may be dangerously optimistic — or pessimistically stuck in the past. The model should track trust as a time series, not a single value.</p>
+</section>
+<section id="symmetry-bias" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="symmetry-bias"><span class="header-section-number">7.6.3</span> Symmetry Bias</h3>
+<p>We tend to assume that relationships are more symmetric than they are — that both parties see the relationship similarly, have similar power, and are similarly invested. The relation model template is designed to resist this bias by requiring separate assessments for each party on trust, dependency, exchange, and expectations.</p>
+</section>
+<section id="neglecting-the-future" class="level3" data-number="7.6.4">
+<h3 data-number="7.6.4" class="anchored" data-anchor-id="neglecting-the-future"><span class="header-section-number">7.6.4</span> Neglecting the Future</h3>
+<p>Relationships are shaped as much by anticipated futures as by past histories. A deteriorating relationship may be salvageable if both parties want the same future; a stable relationship may be fragile if one party is already mentally disengaged. The future dimension is not speculative — it is a present force that shapes present behavior.</p>
+</section>
+</section>
+<section id="summary" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">7.7</span> Summary</h2>
+<p>The relation model template bridges person and situation by capturing the dynamics between individuals across seven dimensions: Role, Distance, Trust, Dependency, Exchange, Expectation, and Future. It provides the temporal and relational resolution that makes person-in-situation analysis useful for intervention. A person model tells us who someone is; a situation model tells us what the context demands; a relation model tells us how the connection between people shapes what is possible.</p>
+<p>The three templates — person, situation, and relation — form the core modeling toolkit for this book. In Part III, we turn to diagnosis: how to use these models to identify what is going wrong, where intervention is needed, and what form that intervention should take.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-altman1973social" class="csl-entry" role="listitem">
+Altman, Irwin, and Dalmas A. Taylor. 1973. <em>Social Penetration: The Development of Interpersonal Relationships</em>. Holt, Rinehart &amp; Winston.
+</div>
+<div id="ref-burgoon1993interpersonal" class="csl-entry" role="listitem">
+Burgoon, Judee K. 1993. <span>“Interpersonal Expectations, Expectancy Violations, and Emotional Communication.”</span> <em>Journal of Language and Social Psychology</em> 12 (1–2): 30–48.
+</div>
+<div id="ref-fiske1991" class="csl-entry" role="listitem">
+Fiske, Susan T. 1991. <em>Structures of Social Life: The Four Elementary Forms of Human Relations</em>. Free Press.
+</div>
+<div id="ref-gambetta2000can" class="csl-entry" role="listitem">
+Gambetta, Diego. 2000. <span>“Can We Trust Trust?”</span> In <em>Trust: Making and Breaking Cooperative Relations</em>, electronic. Basil Blackwell.
+</div>
+<div id="ref-gottman1999" class="csl-entry" role="listitem">
+Gottman, John M. 1999. <em>The Marriage Clinic: A Scientifically Based Marital Therapy</em>. W. W. Norton &amp; Company.
+</div>
+<div id="ref-homans1958social" class="csl-entry" role="listitem">
+Homans, George C. 1958. <span>“Social Behavior as Exchange.”</span> <em>American Journal of Sociology</em> 63 (6): 597–606.
+</div>
+<div id="ref-kelley1983analyzing" class="csl-entry" role="listitem">
+Kelley, Harold H., Ellen Berscheid, Andrew Christensen, et al. 1983. <em>Analyzing Close Relationships</em>. W. H. Freeman.
+</div>
+<div id="ref-levinger1983development" class="csl-entry" role="listitem">
+Levinger, George. 1983. <span>“Development and Change.”</span> In <em>Close Relationships</em>, <span class="nocase">edited by Harold H. Kelley et al.</span> W. H. Freeman.
+</div>
+<div id="ref-mayer1995" class="csl-entry" role="listitem">
+Mayer, Roger C., James H. Davis, and F. David Schoorman. 1995. <span>“An Integrative Model of Organizational Trust.”</span> <em>Academy of Management Review</em> 20 (3): 709–34.
+</div>
+<div id="ref-simmel1950sociology" class="csl-entry" role="listitem">
+Simmel, Georg. 1950. <em>The Sociology of Georg Simmel</em>. Edited by Kurt H. Wolff. Free Press.
+</div>
+<div id="ref-thibaut1959" class="csl-entry" role="listitem">
+Thibaut, John W., and Harold H. Kelley. 1959. <em>The Social Psychology of Groups</em>. John Wiley &amp; Sons.
+</div>
+<div id="ref-walster1978equity" class="csl-entry" role="listitem">
+Walster, Elaine, G. William Walster, and Ellen Berscheid. 1978. <em>Equity: Theory and Research</em>. Allyn; Bacon.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch05-situation-model.html" class="pagination-link" aria-label="Situation Model Template">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch07-position-audit.html" class="pagination-link" aria-label="Chapter 7 — Position Audit">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

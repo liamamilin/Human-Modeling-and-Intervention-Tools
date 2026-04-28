@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Chapter 14 — Playbook Design Tool – Human Modeling and Intervention Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch15-ethical-intervention.html" rel="next">
+<link href="./ch13-self-modeling.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-self-modeling.html">Part V — Intervention Tools</a></li><li class="breadcrumb-item"><a href="./ch14-playbook-design.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Human Modeling and Intervention Tools</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Modeling Human Interaction</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-theory-to-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — From Theory to Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-evidence-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Evidence, Uncertainty, and Model Updating</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-modeling-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — The Human Interaction Modeling Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Core Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-person-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Person Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-situation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-relation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Diagnostic Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-position-audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-trust-boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-conflict-attraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Conflict and Attraction Diagnostic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Prediction Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-behavior-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-response-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-risk-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Intervention Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-self-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-playbook-design.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-ethical-intervention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Human Interaction Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-interaction-logs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-intelligence-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-toolkit-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-is-a-playbook" id="toc-what-is-a-playbook" class="nav-link active" data-scroll-target="#what-is-a-playbook"><span class="header-section-number">15.1</span> What Is a Playbook?</a></li>
+  <li><a href="#playbook-components" id="toc-playbook-components" class="nav-link" data-scroll-target="#playbook-components"><span class="header-section-number">15.2</span> Playbook Components</a>
+  <ul class="collapse">
+  <li><a href="#goal" id="toc-goal" class="nav-link" data-scroll-target="#goal"><span class="header-section-number">15.2.1</span> Goal</a></li>
+  <li><a href="#context" id="toc-context" class="nav-link" data-scroll-target="#context"><span class="header-section-number">15.2.2</span> Context</a></li>
+  <li><a href="#sequence" id="toc-sequence" class="nav-link" data-scroll-target="#sequence"><span class="header-section-number">15.2.3</span> Sequence</a></li>
+  <li><a href="#branching" id="toc-branching" class="nav-link" data-scroll-target="#branching"><span class="header-section-number">15.2.4</span> Branching</a></li>
+  <li><a href="#exit-criteria" id="toc-exit-criteria" class="nav-link" data-scroll-target="#exit-criteria"><span class="header-section-number">15.2.5</span> Exit Criteria</a></li>
+  </ul></li>
+  <li><a href="#how-models-feed-playbook-design" id="toc-how-models-feed-playbook-design" class="nav-link" data-scroll-target="#how-models-feed-playbook-design"><span class="header-section-number">15.3</span> How Models Feed Playbook Design</a>
+  <ul class="collapse">
+  <li><a href="#person-model-how-to-speak-to-their-motivations" id="toc-person-model-how-to-speak-to-their-motivations" class="nav-link" data-scroll-target="#person-model-how-to-speak-to-their-motivations"><span class="header-section-number">15.3.1</span> Person Model → How to Speak to Their Motivations</a></li>
+  <li><a href="#situation-model-how-to-navigate-constraints" id="toc-situation-model-how-to-navigate-constraints" class="nav-link" data-scroll-target="#situation-model-how-to-navigate-constraints"><span class="header-section-number">15.3.2</span> Situation Model → How to Navigate Constraints</a></li>
+  <li><a href="#relation-model-how-to-honor-the-relationship" id="toc-relation-model-how-to-honor-the-relationship" class="nav-link" data-scroll-target="#relation-model-how-to-honor-the-relationship"><span class="header-section-number">15.3.3</span> Relation Model → How to Honor the Relationship</a></li>
+  <li><a href="#prediction-how-to-anticipate-responses" id="toc-prediction-how-to-anticipate-responses" class="nav-link" data-scroll-target="#prediction-how-to-anticipate-responses"><span class="header-section-number">15.3.4</span> Prediction → How to Anticipate Responses</a></li>
+  <li><a href="#risk-assessment-how-to-mitigate-failure" id="toc-risk-assessment-how-to-mitigate-failure" class="nav-link" data-scroll-target="#risk-assessment-how-to-mitigate-failure"><span class="header-section-number">15.3.5</span> Risk Assessment → How to Mitigate Failure</a></li>
+  </ul></li>
+  <li><a href="#playbook-formats" id="toc-playbook-formats" class="nav-link" data-scroll-target="#playbook-formats"><span class="header-section-number">15.4</span> Playbook Formats</a>
+  <ul class="collapse">
+  <li><a href="#detailed-script" id="toc-detailed-script" class="nav-link" data-scroll-target="#detailed-script"><span class="header-section-number">15.4.1</span> Detailed Script</a></li>
+  <li><a href="#structured-outline" id="toc-structured-outline" class="nav-link" data-scroll-target="#structured-outline"><span class="header-section-number">15.4.2</span> Structured Outline</a></li>
+  <li><a href="#principle-list" id="toc-principle-list" class="nav-link" data-scroll-target="#principle-list"><span class="header-section-number">15.4.3</span> Principle List</a></li>
+  </ul></li>
+  <li><a href="#flexibility-vs.-structure" id="toc-flexibility-vs.-structure" class="nav-link" data-scroll-target="#flexibility-vs.-structure"><span class="header-section-number">15.5</span> Flexibility vs.&nbsp;Structure</a></li>
+  <li><a href="#worked-example-designing-a-playbook-for-a-request-negotiation" id="toc-worked-example-designing-a-playbook-for-a-request-negotiation" class="nav-link" data-scroll-target="#worked-example-designing-a-playbook-for-a-request-negotiation"><span class="header-section-number">15.6</span> Worked Example: Designing a Playbook for a Request Negotiation</a>
+  <ul class="collapse">
+  <li><a href="#step-1-gather-model-inputs" id="toc-step-1-gather-model-inputs" class="nav-link" data-scroll-target="#step-1-gather-model-inputs"><span class="header-section-number">15.6.1</span> Step 1: Gather Model Inputs</a></li>
+  <li><a href="#step-2-refine-through-model-awareness" id="toc-step-2-refine-through-model-awareness" class="nav-link" data-scroll-target="#step-2-refine-through-model-awareness"><span class="header-section-number">15.6.2</span> Step 2: Refine Through Model Awareness</a></li>
+  <li><a href="#step-3-anticipate-objections" id="toc-step-3-anticipate-objections" class="nav-link" data-scroll-target="#step-3-anticipate-objections"><span class="header-section-number">15.6.3</span> Step 3: Anticipate Objections</a></li>
+  <li><a href="#step-4-rehearse-and-refine" id="toc-step-4-rehearse-and-refine" class="nav-link" data-scroll-target="#step-4-rehearse-and-refine"><span class="header-section-number">15.6.4</span> Step 4: Rehearse and Refine</a></li>
+  <li><a href="#step-5-execute-and-debrief" id="toc-step-5-execute-and-debrief" class="nav-link" data-scroll-target="#step-5-execute-and-debrief"><span class="header-section-number">15.6.5</span> Step 5: Execute and Debrief</a></li>
+  </ul></li>
+  <li><a href="#playbook-review-and-revision-cycle" id="toc-playbook-review-and-revision-cycle" class="nav-link" data-scroll-target="#playbook-review-and-revision-cycle"><span class="header-section-number">15.7</span> Playbook Review and Revision Cycle</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.8</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-self-modeling.html">Part V — Intervention Tools</a></li><li class="breadcrumb-item"><a href="./ch14-playbook-design.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-playbook-design" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>How to create goal-directed interaction sequences from models and constraints.</p>
+</blockquote>
+<section id="what-is-a-playbook" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="what-is-a-playbook"><span class="header-section-number">15.1</span> What Is a Playbook?</h2>
+<p>A playbook is a pre-designed sequence of actions crafted for a specific interaction goal. The term comes from sports—a football team does not improvise every play; they arrive with a set of plays designed to exploit specific defenses, and they choose among them based on what the opponent shows. The same logic applies to human interaction: when the stakes are high, the margin for error is small, and the interaction involves multiple interdependent moves, preparation beats improvisation.</p>
+<p>A playbook is not a script. Scripts prescribe every word; playbooks define structure, principles, and decision points while leaving room for adaptation. A script tells you what to say; a playbook tells you what to accomplish at each stage and how to recognize when to adjust. This distinction is critical: playbooks enhance agency rather than replacing it.</p>
+<p>Playbook design draws on several intellectual traditions. From military strategy comes the concept of operational planning—defining objectives, sequencing actions, and preparing branches for contingencies. From design thinking comes the practice of prototyping and iteration—testing a playbook, learning from its failures, and revising. From cognitive science comes the insight that structured preparation frees cognitive resources for real-time adaptation <span class="citation" data-cites="kahneman2011">Kahneman (<a href="references.html#ref-kahneman2011" role="doc-biblioref">2011</a>)</span>.</p>
+<p>This chapter provides a structured method for designing playbooks: starting from models of the people, situations, and relationships involved, through sequence design and branching logic, to testing and revision.</p>
+</section>
+<section id="playbook-components" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="playbook-components"><span class="header-section-number">15.2</span> Playbook Components</h2>
+<p>A complete playbook has five components:</p>
+<section id="goal" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="goal"><span class="header-section-number">15.2.1</span> Goal</h3>
+<p>Every playbook serves a specific goal. The goal must be concrete, observable, and attributable—you need to know, after the interaction, whether you achieved it or not.</p>
+<p>Poorly defined goals: - “Have a good conversation” - “Make progress on the project” - “Address the issue”</p>
+<p>Well-defined goals: - “Get agreement on the project timeline for Q3 deliverables” - “Identify the specific concern the team lead has about my proposal” - “Establish a regular check-in cadence with the stakeholder”</p>
+<p>The goal should also be <em>model-aware</em>: it should reflect what you know about the person’s likely responses, the situational constraints, and the relationship context. A goal that ignores these factors is a wish, not a target.</p>
+</section>
+<section id="context" class="level3" data-number="15.2.2">
+<h3 data-number="15.2.2" class="anchored" data-anchor-id="context"><span class="header-section-number">15.2.2</span> Context</h3>
+<p>Context is the set of conditions that constrain or enable the interaction. It includes:</p>
+<ul>
+<li><strong>Temporal context</strong>: How much time do you have? Where does this interaction fall in the broader sequence of events?</li>
+<li><strong>Spatial context</strong>: Where will the interaction take place? In person, on video, by email? How does the setting affect power dynamics or candor?</li>
+<li><strong>Relational context</strong>: What is the history between you and the other person? What is the current state of trust?</li>
+<li><strong>Stakeholder context</strong>: Who else is involved or affected? Who has influence that matters?</li>
+<li><strong>Emotional context</strong>: What emotional state are you and the other person likely to be in?</li>
+</ul>
+<p>A playbook designed without considering context is like a chess opening played without looking at the board. The same sequence that works in one context may fail catastrophically in another.</p>
+</section>
+<section id="sequence" class="level3" data-number="15.2.3">
+<h3 data-number="15.2.3" class="anchored" data-anchor-id="sequence"><span class="header-section-number">15.2.3</span> Sequence</h3>
+<p>The sequence is the ordered set of moves you plan to make. Each move should specify:</p>
+<ol type="1">
+<li><strong>What you will do</strong>: The action you will take (ask, state, propose, listen, etc.).</li>
+<li><strong>What you expect</strong>: The predicted response based on your models.</li>
+<li><strong>What you will check</strong>: The signal you will look for to decide whether the move worked.</li>
+</ol>
+<p>A good sequence has a logical arc: it opens by establishing shared context, builds toward the core exchange, handles objections or complications, and closes with clear next steps.</p>
+</section>
+<section id="branching" class="level3" data-number="15.2.4">
+<h3 data-number="15.2.4" class="anchored" data-anchor-id="branching"><span class="header-section-number">15.2.4</span> Branching</h3>
+<p>No interaction proceeds exactly as planned. Branching is the logic that handles deviations from the expected path.</p>
+<p>Common branches include:</p>
+<ul>
+<li><strong>Objection branch</strong>: If the person resists, what do you do?</li>
+<li><strong>Confusion branch</strong>: If the person does not understand, how do you clarify?</li>
+<li><strong>Emotion branch</strong>: If the person becomes upset, how do you respond?</li>
+<li><strong>Opportunity branch</strong>: If the person raises an unexpected possibility, how do you evaluate it?</li>
+<li><strong>Stall branch</strong>: If the person delays or defers, how do you follow up?</li>
+</ul>
+<p>Each branch should have a trigger condition (something observable that tells you to switch branches) and an alternate sequence.</p>
+</section>
+<section id="exit-criteria" class="level3" data-number="15.2.5">
+<h3 data-number="15.2.5" class="anchored" data-anchor-id="exit-criteria"><span class="header-section-number">15.2.5</span> Exit Criteria</h3>
+<p>How do you know when the interaction is over? Exit criteria define the conditions under which the playbook concludes, whether successfully or not.</p>
+<ul>
+<li><strong>Success exit</strong>: Goal achieved. Close cleanly.</li>
+<li><strong>Partial exit</strong>: Progress made but goal not fully achieved. Define next steps.</li>
+<li><strong>Failure exit</strong>: Goal not achievable in this interaction. Disengage gracefully.</li>
+<li><strong>Abort exit</strong>: Conditions change such that continuing would be counterproductive. Stop.</li>
+</ul>
+<p>Clear exit criteria prevent the common failure mode of staying in an interaction past the point of usefulness—what communication researchers call “escalation of commitment” to a failing conversational strategy.</p>
+</section>
+</section>
+<section id="how-models-feed-playbook-design" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="how-models-feed-playbook-design"><span class="header-section-number">15.3</span> How Models Feed Playbook Design</h2>
+<p>The models we have built in previous chapters are the raw material for playbook design. Each model contributes specific guidance.</p>
+<section id="person-model-how-to-speak-to-their-motivations" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="person-model-how-to-speak-to-their-motivations"><span class="header-section-number">15.3.1</span> Person Model → How to Speak to Their Motivations</h3>
+<p>A person model tells you what drives the other person: their desires, fears, values, and typical response patterns. This directly informs the playbook’s framing, language, and proposal structure.</p>
+<p>If your person model indicates that the stakeholder values autonomy above all, your playbook should emphasize choice and avoid commands. If the model indicates they fear looking incompetent, your playbook should include moves that preserve their sense of competence even as you push for change.</p>
+</section>
+<section id="situation-model-how-to-navigate-constraints" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="situation-model-how-to-navigate-constraints"><span class="header-section-number">15.3.2</span> Situation Model → How to Navigate Constraints</h3>
+<p>A situation model identifies the structural features of the context: time pressure, role expectations, organizational norms, available resources. The playbook must work within these constraints or explicitly design around them.</p>
+<p>If the situation model shows that decisions in this organization require multiple approvals, the playbook should include steps for building coalition support before the main proposal. If it shows that the person is under severe time pressure, the playbook should front-load the most important points.</p>
+</section>
+<section id="relation-model-how-to-honor-the-relationship" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="relation-model-how-to-honor-the-relationship"><span class="header-section-number">15.3.3</span> Relation Model → How to Honor the Relationship</h3>
+<p>A relation model captures the history, trust level, and power balance between you and the other person. The playbook must respect these parameters or deliberately decide to change them.</p>
+<p>If the relation model shows low trust, the playbook should include trust-building moves early in the sequence. If it shows a power imbalance where you have less formal authority, the playbook should include moves that establish value without challenging hierarchy.</p>
+</section>
+<section id="prediction-how-to-anticipate-responses" class="level3" data-number="15.3.4">
+<h3 data-number="15.3.4" class="anchored" data-anchor-id="prediction-how-to-anticipate-responses"><span class="header-section-number">15.3.4</span> Prediction → How to Anticipate Responses</h3>
+<p>Prediction models from Part IV estimate the likelihood of various outcomes. These probabilities should inform the playbook’s branch structure: the more likely a response is, the more detailed its branch should be.</p>
+<p>If the prediction model gives a 70% probability of initial resistance, the resistance branch should be as detailed as the main sequence. If the probability of acceptance is high, the playbook can be shorter and more direct.</p>
+</section>
+<section id="risk-assessment-how-to-mitigate-failure" class="level3" data-number="15.3.5">
+<h3 data-number="15.3.5" class="anchored" data-anchor-id="risk-assessment-how-to-mitigate-failure"><span class="header-section-number">15.3.5</span> Risk Assessment → How to Mitigate Failure</h3>
+<p>Risk assessment identifies what could go wrong and how bad that would be. The playbook should include specific mitigations for high-risk scenarios.</p>
+<p>If the risk assessment identifies a reputation risk if the interaction goes poorly, the playbook should include exit strategies that preserve the relationship even if the specific goal is not achieved.</p>
+</section>
+</section>
+<section id="playbook-formats" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="playbook-formats"><span class="header-section-number">15.4</span> Playbook Formats</h2>
+<p>Playbooks can take many forms, from highly detailed scripts to loose collections of principles. The right format depends on the stakes, your familiarity with the situation, and your comfort with improvisation.</p>
+<section id="detailed-script" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="detailed-script"><span class="header-section-number">15.4.1</span> Detailed Script</h3>
+<p>A script specifies exact language for each move. Useful when: - The stakes are very high - You have limited real-time cognitive capacity (e.g., you are anxious) - The language must be precise (e.g., legal or diplomatic contexts)</p>
+</section>
+<section id="structured-outline" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="structured-outline"><span class="header-section-number">15.4.2</span> Structured Outline</h3>
+<p>An outline specifies the sequence of moves and key points but leaves the exact wording open. Useful when: - You are comfortable improvising within structure - The interaction is somewhat predictable - You want to sound natural rather than rehearsed</p>
+</section>
+<section id="principle-list" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="principle-list"><span class="header-section-number">15.4.3</span> Principle List</h3>
+<p>A principle list specifies values and guidelines without specifying sequence. Useful when: - The interaction is highly unpredictable - You trust your real-time judgment - The goal is to maintain a stance rather than achieve a specific outcome</p>
+</section>
+</section>
+<section id="flexibility-vs.-structure" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="flexibility-vs.-structure"><span class="header-section-number">15.5</span> Flexibility vs.&nbsp;Structure</h2>
+<p>The central design tension in playbook creation is between flexibility and structure. Too much structure and you cannot adapt when reality deviates from plan. Too little structure and you waste cognitive resources on decisions that could have been made in advance.</p>
+<p>The resolution lies in the concept of <em>bounded improvisation</em>: establish clear boundaries (goal, exit criteria, red lines) and sequence (stage 1, 2, 3), but leave the specific moves within each stage open to real-time adaptation.</p>
+<p>A practical heuristic: the higher the uncertainty, the more you invest in branching logic rather than main sequence detail. If you have no idea what the person will say, do not write a script—map out possible scenarios and prepare responses for each.</p>
+</section>
+<section id="worked-example-designing-a-playbook-for-a-request-negotiation" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="worked-example-designing-a-playbook-for-a-request-negotiation"><span class="header-section-number">15.6</span> Worked Example: Designing a Playbook for a Request Negotiation</h2>
+<p>Let us design a playbook for a specific scenario: requesting additional budget from a manager who has historically been resistant to resource requests.</p>
+<section id="step-1-gather-model-inputs" class="level3" data-number="15.6.1">
+<h3 data-number="15.6.1" class="anchored" data-anchor-id="step-1-gather-model-inputs"><span class="header-section-number">15.6.1</span> Step 1: Gather Model Inputs</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Playbook Design Template</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>playbook_design <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"PLAYBOOK DESIGN TEMPLATE</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"========================</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 1: Define Goal</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"1. GOAL</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   What specific outcome do you want?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  goal <span class="ot">&lt;-</span> <span class="st">"Obtain approval for $50,000 additional budget for Q3 data infrastructure"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   "</span>, goal, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 2: Assess Context</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"2. CONTEXT ASSESSMENT</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Time: 30-minute quarterly review meeting</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Setting: Manager's office, face-to-face</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Relational: Previous requests denied; relationship cordial but cautious</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Emotional: Manager is under pressure from their own leadership to cut costs</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 3: Review Models</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"3. MODEL INPUTS</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Person Model: Manager values data-driven decisions, fears looking unprepared</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Situation Model: Budget cycle closing in 2 weeks; competing requests</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Relation Model: Moderate trust; manager respects preparation</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Prediction: 40% chance of approval, 40% chance of deferral, 20% rejection</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Risk Assessment: Low relationship risk; moderate career risk if push too hard</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 4: Design Sequence</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"4. SEQUENCE</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Move 1 - Context setter: 'I want to walk through the data infrastructure needs for Q3'</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Move 2 - Problem statement: Share impact of current infrastructure limitations</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Move 3 - Data presentation: Show cost-benefit analysis (appeals to person model)</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Move 4 - Proposed solution: Specific $50K request with breakdown</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Move 5 - Open for response: 'What questions do you have?'</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 5: Define Branches</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"5. BRANCHES</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Branch A (Approval): Thank, confirm next steps, offer implementation timeline</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Branch B (Deferral): Ask what information would help decision, offer to provide by Friday</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Branch C (Rejection): 'What would make this feasible?' Seek alternative paths</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Step 6: Exit Criteria</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"6. EXIT CRITERIA</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Success: Verbal approval obtained</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Partial: Clear next steps and timeline for decision</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Failure: Decision explicitly declined with no path forward</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   Abort: Manager becomes visibly frustrated or defensive</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="step-2-refine-through-model-awareness" class="level3" data-number="15.6.2">
+<h3 data-number="15.6.2" class="anchored" data-anchor-id="step-2-refine-through-model-awareness"><span class="header-section-number">15.6.2</span> Step 2: Refine Through Model Awareness</h3>
+<p>The person model tells us the manager values data. So the playbook leads with data rather than appeals to emotion or need. The relation model tells us trust is moderate but earned through preparation. So the playbook includes detailed preparation. The prediction model tells us deferral is as likely as approval. So the deferral branch is built out in detail—including specific follow-up timelines.</p>
+</section>
+<section id="step-3-anticipate-objections" class="level3" data-number="15.6.3">
+<h3 data-number="15.6.3" class="anchored" data-anchor-id="step-3-anticipate-objections"><span class="header-section-number">15.6.3</span> Step 3: Anticipate Objections</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Objection Handler</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>objection_handler <span class="ot">&lt;-</span> <span class="cf">function</span>(playbook, objections) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"OBJECTION PREPARATION</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"====================</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (obj <span class="cf">in</span> <span class="fu">names</span>(objections)) {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"Objection:"</span>, obj, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Likelihood:"</span>, objections[[obj]]<span class="sc">$</span>likelihood, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Prepared response:"</span>, objections[[obj]]<span class="sc">$</span>response, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"  Fallback:"</span>, objections[[obj]]<span class="sc">$</span>fallback, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>objections <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"We don't have the budget"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">likelihood =</span> <span class="st">"High (60%)"</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">response =</span> <span class="st">"I understand the constraint. Here's a phased approach that spreads the cost across two quarters."</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">fallback =</span> <span class="st">"What if we start with the most critical $25K component and evaluate before committing the rest?"</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Can't you manage with existing resources?"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">likelihood =</span> <span class="st">"Medium (30%)"</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">response =</span> <span class="st">"We've been managing, but the data pipeline failures cost us an estimated $12K per incident. Here's the incident log."</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">fallback =</span> <span class="st">"Could we reallocate from the consulting budget that's underutilized?"</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"I need to check with my leadership"</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">likelihood =</span> <span class="st">"Medium (30%)"</span>,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">response =</span> <span class="st">"Of course. What information would help you make the case? I can prepare a one-pager by tomorrow."</span>,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">fallback =</span> <span class="st">"Would it help if I joined a brief discussion with your leadership to answer technical questions?"</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="fu">objection_handler</span>(<span class="st">"Budget Request"</span>, objections)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>OBJECTION PREPARATION
+====================
+
+Objection: We don't have the budget 
+  Likelihood: High (60%) 
+  Prepared response: I understand the constraint. Here's a phased approach that spreads the cost across two quarters. 
+  Fallback: What if we start with the most critical $25K component and evaluate before committing the rest? 
+
+Objection: Can't you manage with existing resources? 
+  Likelihood: Medium (30%) 
+  Prepared response: We've been managing, but the data pipeline failures cost us an estimated $12K per incident. Here's the incident log. 
+  Fallback: Could we reallocate from the consulting budget that's underutilized? 
+
+Objection: I need to check with my leadership 
+  Likelihood: Medium (30%) 
+  Prepared response: Of course. What information would help you make the case? I can prepare a one-pager by tomorrow. 
+  Fallback: Would it help if I joined a brief discussion with your leadership to answer technical questions? </code></pre>
+</div>
+</div>
+</section>
+<section id="step-4-rehearse-and-refine" class="level3" data-number="15.6.4">
+<h3 data-number="15.6.4" class="anchored" data-anchor-id="step-4-rehearse-and-refine"><span class="header-section-number">15.6.4</span> Step 4: Rehearse and Refine</h3>
+<p>Before the actual interaction, run through the playbook mentally or with a trusted colleague. Pay attention to: - <strong>Transitions</strong>: Does the sequence flow naturally from one move to the next? - <strong>Trigger clarity</strong>: Can you clearly identify when to switch branches? - <strong>Emotional preparation</strong>: How will you handle your own emotional responses if the interaction goes poorly?</p>
+</section>
+<section id="step-5-execute-and-debrief" class="level3" data-number="15.6.5">
+<h3 data-number="15.6.5" class="anchored" data-anchor-id="step-5-execute-and-debrief"><span class="header-section-number">15.6.5</span> Step 5: Execute and Debrief</h3>
+<p>After the interaction, conduct a structured debrief:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-Interaction Debrief</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>playbook_debrief <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"PLAYBOOK DEBRIEF</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"================</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"1. Goal achieved?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   [ ] Fully   [ ] Partially   [ ] Not at all</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"2. What went according to plan?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   &gt; </span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"3. What surprised you?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   &gt; </span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"4. Which branch did you use?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   &gt; </span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"5. What would you do differently?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   &gt; </span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"6. What did you learn about the models (person, situation, relation)?</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"   &gt; </span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This debrief feeds back into the models, improving their accuracy for future interactions.</p>
+</section>
+</section>
+<section id="playbook-review-and-revision-cycle" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="playbook-review-and-revision-cycle"><span class="header-section-number">15.7</span> Playbook Review and Revision Cycle</h2>
+<p>A playbook is not a static artifact. It improves through use. Establish a review cycle:</p>
+<ol type="1">
+<li><strong>After each use</strong>: Quick debrief (as above)</li>
+<li><strong>After three uses</strong>: Aggregate patterns. What objections actually came up? What branches were used? What sequences worked?</li>
+<li><strong>Quarterly</strong>: Review the playbook collection. Which playbooks are still relevant? Which need updating? What new situations require new playbooks?</li>
+</ol>
+<p>The playbook itself becomes a learning tool—a record of what you have tried, what worked, and what you have learned about the people and situations you navigate.</p>
+</section>
+<section id="summary" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.8</span> Summary</h2>
+<p>A playbook is a goal-directed interaction sequence that translates models into action. It includes a concrete goal, context assessment, an ordered sequence of moves, branching logic for unexpected responses, and clear exit criteria. The models built in earlier chapters—person, situation, relation, prediction, and risk—provide the inputs for playbook design. Playbooks range from detailed scripts to loose principles, depending on stakes and uncertainty. The key design skill is balancing structure with flexibility: enough structure to reduce cognitive load, enough flexibility to adapt to reality. Playbooks improve through systematic use and review, creating a cycle of design, execution, and learning that progressively sharpens both the playbooks and the models that feed them.</p>
+<p>In the next chapter, we confront the deepest question raised by these tools: how to intervene in the lives and systems of others without violating their agency.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-kahneman2011" class="csl-entry" role="listitem">
+Kahneman, Daniel. 2011. <em>Thinking, Fast and Slow</em>. Farrar, Straus; Giroux.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch13-self-modeling.html" class="pagination-link" aria-label="Chapter 13 — Self-Modeling and Self-Shaping">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch15-ethical-intervention.html" class="pagination-link" aria-label="Chapter 15 — Ethical Intervention Design">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

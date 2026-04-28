@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Chapter 12 — Risk Prediction – Human Modeling and Intervention Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch13-self-modeling.html" rel="next">
+<link href="./ch11-response-prediction.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10-behavior-prediction.html">Part IV — Prediction Tools</a></li><li class="breadcrumb-item"><a href="./ch12-risk-prediction.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Human Modeling and Intervention Tools</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Modeling Human Interaction</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-theory-to-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — From Theory to Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-evidence-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Evidence, Uncertainty, and Model Updating</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-modeling-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — The Human Interaction Modeling Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Core Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-person-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Person Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-situation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Situation Model Template</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-relation-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Relation Model Template</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Diagnostic Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-position-audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Position Audit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-trust-boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Trust and Boundary Diagnostic</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-conflict-attraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Conflict and Attraction Diagnostic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Prediction Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-behavior-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Behavior Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-response-prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-risk-prediction.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Intervention Tools</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-self-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-playbook-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Playbook Design Tool</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-ethical-intervention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Ethical Intervention Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Human Interaction Intelligence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-interaction-logs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Interaction Logs and Case Records</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-intelligence-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Human Interaction Intelligence System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-toolkit-practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Toolkit as Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#risk-prediction-as-the-third-pillar" id="toc-risk-prediction-as-the-third-pillar" class="nav-link active" data-scroll-target="#risk-prediction-as-the-third-pillar"><span class="header-section-number">13.1</span> Risk Prediction as the Third Pillar</a></li>
+  <li><a href="#categories-of-interaction-risk" id="toc-categories-of-interaction-risk" class="nav-link" data-scroll-target="#categories-of-interaction-risk"><span class="header-section-number">13.2</span> Categories of Interaction Risk</a>
+  <ul class="collapse">
+  <li><a href="#misreading" id="toc-misreading" class="nav-link" data-scroll-target="#misreading"><span class="header-section-number">13.2.1</span> Misreading</a></li>
+  <li><a href="#resistance" id="toc-resistance" class="nav-link" data-scroll-target="#resistance"><span class="header-section-number">13.2.2</span> Resistance</a></li>
+  <li><a href="#escalation" id="toc-escalation" class="nav-link" data-scroll-target="#escalation"><span class="header-section-number">13.2.3</span> Escalation</a></li>
+  <li><a href="#manipulation" id="toc-manipulation" class="nav-link" data-scroll-target="#manipulation"><span class="header-section-number">13.2.4</span> Manipulation</a></li>
+  <li><a href="#breakdown" id="toc-breakdown" class="nav-link" data-scroll-target="#breakdown"><span class="header-section-number">13.2.5</span> Breakdown</a></li>
+  </ul></li>
+  <li><a href="#risk-indicators-across-models" id="toc-risk-indicators-across-models" class="nav-link" data-scroll-target="#risk-indicators-across-models"><span class="header-section-number">13.3</span> Risk Indicators Across Models</a>
+  <ul class="collapse">
+  <li><a href="#red-flag-identification" id="toc-red-flag-identification" class="nav-link" data-scroll-target="#red-flag-identification"><span class="header-section-number">13.3.1</span> Red Flag Identification</a></li>
+  </ul></li>
+  <li><a href="#risk-scoring-and-prioritization" id="toc-risk-scoring-and-prioritization" class="nav-link" data-scroll-target="#risk-scoring-and-prioritization"><span class="header-section-number">13.4</span> Risk Scoring and Prioritization</a></li>
+  <li><a href="#mitigation-design" id="toc-mitigation-design" class="nav-link" data-scroll-target="#mitigation-design"><span class="header-section-number">13.5</span> Mitigation Design</a></li>
+  <li><a href="#worked-example-risk-assessment-for-a-high-stakes-conversation" id="toc-worked-example-risk-assessment-for-a-high-stakes-conversation" class="nav-link" data-scroll-target="#worked-example-risk-assessment-for-a-high-stakes-conversation"><span class="header-section-number">13.6</span> Worked Example: Risk Assessment for a High-Stakes Conversation</a></li>
+  <li><a href="#ethical-limits-of-risk-prediction" id="toc-ethical-limits-of-risk-prediction" class="nav-link" data-scroll-target="#ethical-limits-of-risk-prediction"><span class="header-section-number">13.7</span> Ethical Limits of Risk Prediction</a>
+  <ul class="collapse">
+  <li><a href="#the-self-fulfilling-prophecy" id="toc-the-self-fulfilling-prophecy" class="nav-link" data-scroll-target="#the-self-fulfilling-prophecy"><span class="header-section-number">13.7.1</span> The Self-Fulfilling Prophecy</a></li>
+  <li><a href="#the-labeling-problem" id="toc-the-labeling-problem" class="nav-link" data-scroll-target="#the-labeling-problem"><span class="header-section-number">13.7.2</span> The Labeling Problem</a></li>
+  <li><a href="#the-risk-of-not-acting" id="toc-the-risk-of-not-acting" class="nav-link" data-scroll-target="#the-risk-of-not-acting"><span class="header-section-number">13.7.3</span> The Risk of Not Acting</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">13.8</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10-behavior-prediction.html">Part IV — Prediction Tools</a></li><li class="breadcrumb-item"><a href="./ch12-risk-prediction.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-risk-prediction" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Risk Prediction</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>How to identify likely misreadings, resistance, escalation, manipulation, or breakdown.</p>
+</blockquote>
+<section id="risk-prediction-as-the-third-pillar" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="risk-prediction-as-the-third-pillar"><span class="header-section-number">13.1</span> Risk Prediction as the Third Pillar</h2>
+<p>Behavior prediction (Chapter 10) answers <em>what will happen</em>. Response prediction (Chapter 11) answers <em>how will they respond</em>. Risk prediction answers a different question: <strong>what could go wrong?</strong></p>
+<p>The three pillars of forecasting form a progressive sequence:</p>
+<ol type="1">
+<li><strong>Behavior prediction</strong> — the baseline: what is the person likely to do?</li>
+<li><strong>Response prediction</strong> — the specific case: how will they respond to my action?</li>
+<li><strong>Risk prediction</strong> — the failure modes: what are the ways this could go badly?</li>
+</ol>
+<p>Risk prediction is the most consequential of the three, because it determines whether we proceed with an intervention, modify it, or step back entirely. It is also the most emotionally demanding, because it requires us to imagine uncomfortable outcomes — including outcomes for which we might be responsible.</p>
+<p>Risk prediction in human interaction draws on insights from multiple fields: clinical risk assessment <span class="citation" data-cites="monahan2001rethinking">Monahan et al. (<a href="references.html#ref-monahan2001rethinking" role="doc-biblioref">2001</a>)</span>, conflict resolution frameworks <span class="citation" data-cites="deutsch2014handbook">Deutsch et al. (<a href="references.html#ref-deutsch2014handbook" role="doc-biblioref">2014</a>)</span>, and the growing literature on algorithmic and interactional risk in AI-mediated communication <span class="citation" data-cites="amodei2016concrete">Amodei et al. (<a href="references.html#ref-amodei2016concrete" role="doc-biblioref">2016</a>)</span>. The core insight across these domains is that <strong>risk is not a single number but a structured pattern</strong> — a combination of specific conditions that, when present together, increase the probability of specific harms.</p>
+</section>
+<section id="categories-of-interaction-risk" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="categories-of-interaction-risk"><span class="header-section-number">13.2</span> Categories of Interaction Risk</h2>
+<p>We distinguish five categories of interaction risk. Each has distinct indicators, distinct mechanisms, and distinct mitigation strategies.</p>
+<section id="misreading" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="misreading"><span class="header-section-number">13.2.1</span> Misreading</h3>
+<p>The model is wrong or incomplete. This is the foundational risk: if our diagnosis is inaccurate or our understanding of the person is flawed, everything built on that foundation is unreliable.</p>
+<p>Types of misreading include:</p>
+<ul>
+<li><strong>Missing data</strong>: we lack information about a critical dimension of the person, situation, or relationship</li>
+<li><strong>Outdated data</strong>: our model reflects who the person was, not who they are now</li>
+<li><strong>Misattribution</strong>: we attribute behavior to the wrong cause (e.g., assuming hostility when the behavior stems from anxiety)</li>
+<li><strong>Overgeneralization</strong>: we apply patterns from one context to a different context where they do not hold</li>
+<li><strong>Cultural misreading</strong>: we interpret behavior through our own cultural frame without accounting for the other person’s cultural context <span class="citation" data-cites="hofstede2001">Hofstede (<a href="references.html#ref-hofstede2001" role="doc-biblioref">2001</a>)</span></li>
+</ul>
+<p>Misreading is the most common and most dangerous risk because it is invisible — we cannot correct for errors we do not know we are making. The best defense is systematic model updating (as described in Chapter 11) and deliberate disconfirmation-seeking (asking “what would prove my model wrong?”).</p>
+</section>
+<section id="resistance" class="level3" data-number="13.2.2">
+<h3 data-number="13.2.2" class="anchored" data-anchor-id="resistance"><span class="header-section-number">13.2.2</span> Resistance</h3>
+<p>The person pushes back against influence or pressure. Resistance is not necessarily negative — principled resistance can be healthy and appropriate — but it is a risk because it can block the interaction from achieving its goals.</p>
+<p>Resistance takes different forms:</p>
+<ul>
+<li><strong>Active resistance</strong>: direct refusal, counter-argument, explicit disagreement</li>
+<li><strong>Passive resistance</strong>: agreeing but not acting, stonewalling, strategic compliance</li>
+<li><strong>Identity-protective resistance</strong>: rejecting the message because accepting it would threaten a valued identity <span class="citation" data-cites="kahan2012cultural">Kahan (<a href="references.html#ref-kahan2012cultural" role="doc-biblioref">2012</a>)</span></li>
+<li><strong>Reactance</strong>: the motivational state that arises when a person feels their freedom is being constrained, leading them to reassert that freedom by rejecting the influence attempt <span class="citation" data-cites="brehm1966theory">Brehm (<a href="references.html#ref-brehm1966theory" role="doc-biblioref">1966</a>)</span></li>
+</ul>
+<p>Resistance is predicted when there is a gap between the influencer’s goals and the person’s goals, and the person perceives the influence attempt as a threat to their autonomy or identity.</p>
+</section>
+<section id="escalation" class="level3" data-number="13.2.3">
+<h3 data-number="13.2.3" class="anchored" data-anchor-id="escalation"><span class="header-section-number">13.2.3</span> Escalation</h3>
+<p>Conflict spirals beyond its intended scope. Escalation is the process by which a disagreement over a specific issue transforms into a more generalized, intense, and personalized conflict <span class="citation" data-cites="pruitt2003escalation">Pruitt and Kim (<a href="references.html#ref-pruitt2003escalation" role="doc-biblioref">2003</a>)</span>.</p>
+<p>The classic escalation dynamics include:</p>
+<ul>
+<li><strong>The norm of reciprocity</strong>: each negative action is met with a more negative response, creating a ratcheting effect</li>
+<li><strong>The commitment trap</strong>: as parties invest more in the conflict, they feel compelled to continue to justify their investment</li>
+<li><strong>The enemy image</strong>: as conflict intensifies, each party develops a simplified, negative image of the other, which justifies further escalation</li>
+<li><strong>The communication breakdown</strong>: as conflict escalates, direct communication decreases and distorted communication increases</li>
+</ul>
+<p>Escalation is predicted when there is a combination of high stakes, strong identity involvement, low trust, and limited face-saving exits.</p>
+</section>
+<section id="manipulation" class="level3" data-number="13.2.4">
+<h3 data-number="13.2.4" class="anchored" data-anchor-id="manipulation"><span class="header-section-number">13.2.4</span> Manipulation</h3>
+<p>The interaction becomes exploitative. Manipulation occurs when one party uses the interaction tools — framing, information asymmetry, emotional pressure — to advance their interests at the expense of the other party’s genuine welfare <span class="citation" data-cites="buss1987manipulation">Buss (<a href="references.html#ref-buss1987manipulation" role="doc-biblioref">1987</a>)</span>.</p>
+<p>Indicators of manipulation risk include:</p>
+<ul>
+<li><strong>Information asymmetry</strong>: one party has much more information than the other</li>
+<li><strong>Power asymmetry</strong>: one party has much more power to shape the interaction</li>
+<li><strong>Emotional vulnerability</strong>: the other party is in a state that makes them susceptible to exploitation</li>
+<li><strong>Conflicting interests</strong>: there is a genuine divergence of interests that one party may try to overcome through manipulation rather than negotiation</li>
+<li><strong>Lack of accountability</strong>: the interaction occurs in a context where manipulation would have few consequences</li>
+</ul>
+<p>Manipulation risk is ethically significant because it challenges the integrity of the intervention process. A manipulative interaction may achieve its short-term goal while damaging the relationship and the person’s trust in the process.</p>
+</section>
+<section id="breakdown" class="level3" data-number="13.2.5">
+<h3 data-number="13.2.5" class="anchored" data-anchor-id="breakdown"><span class="header-section-number">13.2.5</span> Breakdown</h3>
+<p>Communication or relationship collapses. Breakdown is the terminal event — the point at which the interaction can no longer function as a vehicle for its intended purpose.</p>
+<p>Forms of breakdown include:</p>
+<ul>
+<li><strong>Communication breakdown</strong>: parties can no longer exchange information effectively (shouting past each other, silent treatment, radical misinterpretation)</li>
+<li><strong>Relational breakdown</strong>: the relationship fractures to the point where future interaction is poisoned or impossible</li>
+<li><strong>Procedural breakdown</strong>: the process itself collapses (the meeting is abandoned, the negotiation is called off, mediation fails)</li>
+<li><strong>System breakdown</strong>: the broader system (team, organization, family) is damaged by the failed interaction</li>
+</ul>
+<p>Breakdown is predicted when multiple other risk factors converge and no corrective intervention is applied.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk category assessment</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>assess_risk_categories <span class="ot">&lt;-</span> <span class="cf">function</span>(person_model, </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                                    situation_model, </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                                    relation_model,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                                    stimulus) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Initialize risk scores</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  risks <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">misreading =</span> <span class="dv">0</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">resistance =</span> <span class="dv">0</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">escalation =</span> <span class="dv">0</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">manipulation =</span> <span class="dv">0</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">breakdown =</span> <span class="dv">0</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Misreading risk: gaps in model completeness</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  model_completeness <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">c</span>(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">length</span>(person_model<span class="sc">$</span>dimensions_measured) <span class="sc">/</span> <span class="dv">6</span>,  <span class="co"># out of 6 person dimensions</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">length</span>(situation_model<span class="sc">$</span>known_factors) <span class="sc">/</span> <span class="dv">5</span>,     <span class="co"># out of 5 situation dimensions</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">length</span>(relation_model<span class="sc">$</span>dimensions_assessed) <span class="sc">/</span> <span class="dv">4</span> <span class="co"># out of 4 relation dimensions</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  risks<span class="sc">$</span>misreading <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> model_completeness</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Resistance risk: autonomy threat × goal misalignment</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  autonomy_threat <span class="ot">&lt;-</span> stimulus<span class="sc">$</span>directiveness  <span class="co"># how directive is the stimulus</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  goal_misalignment <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> person_model<span class="sc">$</span>goal_alignment</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  risks<span class="sc">$</span>resistance <span class="ot">&lt;-</span> autonomy_threat <span class="sc">*</span> goal_misalignment</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Escalation risk: stakes × identity × history</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  stakes <span class="ot">&lt;-</span> situation_model<span class="sc">$</span>stakes_level</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  identity_relevance <span class="ot">&lt;-</span> person_model<span class="sc">$</span>identity_threat_sensitivity</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  conflict_history <span class="ot">&lt;-</span> relation_model<span class="sc">$</span>negative_history</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  risks<span class="sc">$</span>escalation <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">c</span>(stakes, identity_relevance, conflict_history))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Manipulation risk: asymmetry × vulnerability × opportunity</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  info_asymmetry <span class="ot">&lt;-</span> relation_model<span class="sc">$</span>information_asymmetry</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  power_asymmetry <span class="ot">&lt;-</span> relation_model<span class="sc">$</span>power_asymmetry</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  vulnerability <span class="ot">&lt;-</span> person_model<span class="sc">$</span>current_vulnerability</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  risks<span class="sc">$</span>manipulation <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">c</span>(info_asymmetry, power_asymmetry, vulnerability))</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Breakdown risk: escalation × misreading × no safety net</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  no_safety_net <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> situation_model<span class="sc">$</span>safety_net_strength</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  risks<span class="sc">$</span>breakdown <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">c</span>(risks<span class="sc">$</span>escalation, risks<span class="sc">$</span>misreading, no_safety_net))</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(risks)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="risk-indicators-across-models" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="risk-indicators-across-models"><span class="header-section-number">13.3</span> Risk Indicators Across Models</h2>
+<p>Each of the three core models contributes specific risk indicators:</p>
+<p><strong>Person Model Indicators:</strong> - History of volatile reactions (escalation risk) - Current high emotional arousal (escalation + resistance risk) - Low trust orientation (resistance risk) - High identity sensitivity (resistance + escalation risk) - Current vulnerability (manipulation risk) - Lack of relevant domain experience (misreading risk)</p>
+<p><strong>Situation Model Indicators:</strong> - High stakes (escalation + breakdown risk) - Time pressure (misreading + resistance risk) - Lack of privacy (resistance + escalation risk) - Absence of third-party support (breakdown risk) - Novel or ambiguous context (misreading risk)</p>
+<p><strong>Relation Model Indicators:</strong> - History of negative interactions (escalation + breakdown risk) - Low trust (resistance + breakdown risk) - Power imbalance (manipulation risk) - Information asymmetry (manipulation + misreading risk) - Unresolved past conflicts (escalation risk)</p>
+<section id="red-flag-identification" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="red-flag-identification"><span class="header-section-number">13.3.1</span> Red Flag Identification</h3>
+<p>Some combinations of indicators constitute “red flags” — configurations that warrant immediate attention or caution:</p>
+<ul>
+<li><strong>High stakes + low trust + high identity relevance</strong>: red flag for escalation. Any intervention should be approached with extreme care.</li>
+<li><strong>High information asymmetry + high vulnerability + no accountability</strong>: red flag for manipulation. The interaction risks becoming exploitative, even unintentionally.</li>
+<li><strong>Novel context + outdated model + time pressure</strong>: red flag for misreading. Under time pressure, we default to our existing models, which may be wrong.</li>
+<li><strong>Zero-sum framing + high emotional arousal + history of negative interactions</strong>: red flag for breakdown. The conditions for communication collapse are present.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Red flag detection</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>detect_red_flags <span class="ot">&lt;-</span> <span class="cf">function</span>(person_model, </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                              situation_model, </span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                              relation_model) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  red_flags <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Flag 1: Escalation risk</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (situation_model<span class="sc">$</span>stakes <span class="sc">&gt;</span> <span class="fl">0.7</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      relation_model<span class="sc">$</span>trust <span class="sc">&lt;</span> <span class="fl">0.3</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      person_model<span class="sc">$</span>identity_sensitivity <span class="sc">&gt;</span> <span class="fl">0.7</span>) {</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    red_flags<span class="sc">$</span>escalation <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">severity =</span> <span class="st">"HIGH"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">recommendation =</span> <span class="st">"Do not proceed without third-party facilitation. </span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="st">                        Consider whether the intervention can be reframed </span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="st">                        to reduce identity threat."</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Flag 2: Manipulation risk</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (relation_model<span class="sc">$</span>info_asymmetry <span class="sc">&gt;</span> <span class="fl">0.7</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>      person_model<span class="sc">$</span>vulnerability <span class="sc">&gt;</span> <span class="fl">0.7</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>      situation_model<span class="sc">$</span>accountability <span class="sc">&lt;</span> <span class="fl">0.3</span>) {</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    red_flags<span class="sc">$</span>manipulation <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="at">severity =</span> <span class="st">"HIGH"</span>,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      <span class="at">recommendation =</span> <span class="st">"The less-powerful party is at risk of exploitation. </span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="st">                        Consider whether full information sharing and </span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="st">                        power-balancing measures are possible. If not, </span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="st">                        reconsider the intervention."</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Flag 3: Misreading risk</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (situation_model<span class="sc">$</span>novelty <span class="sc">&gt;</span> <span class="fl">0.7</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>      person_model<span class="sc">$</span>model_freshness <span class="sc">&lt;</span> <span class="fl">0.3</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>      situation_model<span class="sc">$</span>time_pressure <span class="sc">&gt;</span> <span class="fl">0.7</span>) {</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    red_flags<span class="sc">$</span>misreading <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>      <span class="at">severity =</span> <span class="st">"MODERATE"</span>,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">recommendation =</span> <span class="st">"High risk of acting on an outdated or incomplete model. </span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="st">                        If time pressure allows, gather more data. </span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="st">                        If not, make predictions with low confidence and </span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="st">                        prepare to update rapidly."</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Flag 4: Breakdown risk</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (situation_model<span class="sc">$</span>stakes <span class="sc">&gt;</span> <span class="fl">0.8</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>      person_model<span class="sc">$</span>arousal <span class="sc">&gt;</span> <span class="fl">0.7</span> <span class="sc">&amp;&amp;</span> </span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>      relation_model<span class="sc">$</span>negative_history <span class="sc">&gt;</span> <span class="fl">0.6</span> <span class="sc">&amp;&amp;</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>      situation_model<span class="sc">$</span>zero_sum_frame <span class="sc">==</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    red_flags<span class="sc">$</span>breakdown <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>      <span class="at">severity =</span> <span class="st">"CRITICAL"</span>,</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>      <span class="at">recommendation =</span> <span class="st">"DO NOT PROCEED with current approach. </span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="st">                        All conditions for communication collapse are present. </span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="st">                        Recommend: (1) delay, (2) third-party facilitator, </span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="st">                        (3) frame-change to create shared-interest framing."</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(red_flags) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"No red flags detected. Proceed with standard caution.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"RED FLAGS DETECTED:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (flag_name <span class="cf">in</span> <span class="fu">names</span>(red_flags)) {</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>      flag <span class="ot">&lt;-</span> red_flags[[flag_name]]</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"[%s] %s - %s</span><span class="sc">\n</span><span class="st">"</span>, </span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>                  flag<span class="sc">$</span>severity, flag_name, flag<span class="sc">$</span>recommendation))</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(red_flags)</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="risk-scoring-and-prioritization" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="risk-scoring-and-prioritization"><span class="header-section-number">13.4</span> Risk Scoring and Prioritization</h2>
+<p>Not all risks warrant equal attention. A structured risk scoring approach helps prioritize which risks to address:</p>
+<p><strong>Risk Score = Severity × Likelihood × Immediacy</strong></p>
+<ul>
+<li><strong>Severity</strong>: how bad would the outcome be? (1-5)</li>
+<li><strong>Likelihood</strong>: how probable is the outcome given current conditions? (1-5)</li>
+<li><strong>Immediacy</strong>: how soon would the outcome manifest? (1-5, where 5 = immediate)</li>
+</ul>
+<p>The product gives a risk priority score from 1 to 125. Risks scoring above 60 warrant active mitigation; those above 100 warrant reconsideration of the intervention itself.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk assessment matrix</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>build_risk_matrix <span class="ot">&lt;-</span> <span class="cf">function</span>(risks) {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># risks: list of risk assessments, each with severity, likelihood, immediacy</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  risk_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">risk =</span> <span class="fu">names</span>(risks),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity =</span> <span class="fu">sapply</span>(risks, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">"severity"</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">likelihood =</span> <span class="fu">sapply</span>(risks, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">"likelihood"</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">immediacy =</span> <span class="fu">sapply</span>(risks, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">"immediacy"</span>),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  risk_df<span class="sc">$</span>priority_score <span class="ot">&lt;-</span> risk_df<span class="sc">$</span>severity <span class="sc">*</span> </span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                             risk_df<span class="sc">$</span>likelihood <span class="sc">*</span> </span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                             risk_df<span class="sc">$</span>immediacy</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  risk_df<span class="sc">$</span>priority_level <span class="ot">&lt;-</span> <span class="fu">cut</span>(risk_df<span class="sc">$</span>priority_score,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">100</span>, <span class="dv">126</span>),</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>, <span class="st">"Critical"</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">include.lowest =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Risk matrix plot: likelihood × severity, sized by immediacy</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(risk_df, <span class="fu">aes</span>(<span class="at">x =</span> likelihood, <span class="at">y =</span> severity, </span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                       <span class="at">size =</span> immediacy, <span class="at">color =</span> priority_level)) <span class="sc">+</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> risk), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">1.5</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_size_continuous</span>(<span class="at">name =</span> <span class="st">"Immediacy"</span>, <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">12</span>)) <span class="sc">+</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(<span class="at">name =</span> <span class="st">"Priority"</span>, </span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>                       <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Low"</span> <span class="ot">=</span> <span class="st">"#4CAF50"</span>, </span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Medium"</span> <span class="ot">=</span> <span class="st">"#FF9800"</span>, </span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"High"</span> <span class="ot">=</span> <span class="st">"#F44336"</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Critical"</span> <span class="ot">=</span> <span class="st">"#9C27B0"</span>)) <span class="sc">+</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="dv">1</span>, <span class="dv">5</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">1</span>, <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Interaction Risk Matrix"</span>,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Likelihood (1-5)"</span>,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Severity (1-5)"</span>) <span class="sc">+</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">3.5</span>, <span class="at">xmax =</span> <span class="dv">5</span>, <span class="at">ymin =</span> <span class="fl">3.5</span>, <span class="at">ymax =</span> <span class="dv">5</span>,</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>             <span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">fill =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">4.25</span>, <span class="at">y =</span> <span class="fl">4.25</span>, </span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>             <span class="at">label =</span> <span class="st">"CRITICAL</span><span class="sc">\n</span><span class="st">REGION"</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> <span class="st">"red"</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Example risk assessment</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>example_risks <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">misreading =</span> <span class="fu">list</span>(<span class="at">severity =</span> <span class="dv">4</span>, <span class="at">likelihood =</span> <span class="dv">3</span>, <span class="at">immediacy =</span> <span class="dv">2</span>),</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  <span class="at">resistance =</span> <span class="fu">list</span>(<span class="at">severity =</span> <span class="dv">3</span>, <span class="at">likelihood =</span> <span class="dv">4</span>, <span class="at">immediacy =</span> <span class="dv">4</span>),</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">escalation =</span> <span class="fu">list</span>(<span class="at">severity =</span> <span class="dv">5</span>, <span class="at">likelihood =</span> <span class="dv">2</span>, <span class="at">immediacy =</span> <span class="dv">3</span>),</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  <span class="at">manipulation =</span> <span class="fu">list</span>(<span class="at">severity =</span> <span class="dv">4</span>, <span class="at">likelihood =</span> <span class="dv">1</span>, <span class="at">immediacy =</span> <span class="dv">1</span>),</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">breakdown =</span> <span class="fu">list</span>(<span class="at">severity =</span> <span class="dv">5</span>, <span class="at">likelihood =</span> <span class="dv">1</span>, <span class="at">immediacy =</span> <span class="dv">1</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="fu">build_risk_matrix</span>(example_risks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="mitigation-design" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="mitigation-design"><span class="header-section-number">13.5</span> Mitigation Design</h2>
+<p>Risk identification is only valuable if it leads to mitigation. Mitigation strategies should be specific to the risk category and context.</p>
+<p><strong>For misreading risk:</strong> - Gather more data before acting - Use multiple data sources (triangulation) - Test key assumptions with low-stakes probes - Make predictions with wide confidence intervals</p>
+<p><strong>For resistance risk:</strong> - Reduce directiveness of the stimulus (offer choices, not demands) - Build autonomy into the interaction (“you can decide”) - Address identity concerns explicitly - Reduce the perceived cost of acceptance</p>
+<p><strong>For escalation risk:</strong> - Lower the stakes through smaller, reversible commitments - Increase face-saving options - Introduce cooling-off periods - Bring in a neutral third party - Explicitly name the escalation risk at the start (“I want us to handle this in a way that doesn’t spiral”)</p>
+<p><strong>For manipulation risk:</strong> - Increase transparency (share information symmetrically) - Build accountability into the process - Empower the less powerful party (offer resources, support, or advocacy) - Check your own motives: is this intervention genuinely in the other person’s interest?</p>
+<p><strong>For breakdown risk:</strong> - Establish communication protocols before the difficult conversation - Create safe words or pause mechanisms - Ensure there is a pathway to de-escalation - Have a contingency plan for what happens if breakdown occurs</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk mitigation planner</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>plan_mitigations <span class="ot">&lt;-</span> <span class="cf">function</span>(risk_assessment) {</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  mitigations <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (risk_assessment<span class="sc">$</span>misreading <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    mitigations<span class="sc">$</span>misreading <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Conduct a pre-interaction data review session"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Identify at least one assumption to test before acting"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Prepare a rapid-update contingency plan"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (risk_assessment<span class="sc">$</span>resistance <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    mitigations<span class="sc">$</span>resistance <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Reframe stimulus to maximize perceived autonomy"</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Identify and address potential identity threats"</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Prepare alternative framings if initial resistance appears"</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (risk_assessment<span class="sc">$</span>escalation <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    mitigations<span class="sc">$</span>escalation <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Set clear boundaries for the conversation scope"</span>,</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Identify face-saving exits in advance"</span>,</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Consider whether a third-party facilitator is needed"</span>,</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Prepare a de-escalation script"</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (risk_assessment<span class="sc">$</span>manipulation <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    mitigations<span class="sc">$</span>manipulation <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Review ethical guidelines for this intervention"</span>,</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Ensure full information sharing before proceeding"</span>,</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Build in accountability mechanisms"</span>,</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Consider whether the intervention should proceed at all"</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (risk_assessment<span class="sc">$</span>breakdown <span class="sc">&gt;</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    mitigations<span class="sc">$</span>breakdown <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Establish communication protocols in advance"</span>,</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Identify pause/safe word mechanism"</span>,</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Prepare contingency plan for post-breakdown recovery"</span>,</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Consider whether to delay or restructure the interaction"</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(mitigations)</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="worked-example-risk-assessment-for-a-high-stakes-conversation" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="worked-example-risk-assessment-for-a-high-stakes-conversation"><span class="header-section-number">13.6</span> Worked Example: Risk Assessment for a High-Stakes Conversation</h2>
+<p><strong>Scenario</strong>: A team lead, Priya, needs to tell senior management that a major project is behind schedule and over budget. The meeting will include the department director (who approved the project) and two other team leads whose teams depend on the project’s completion.</p>
+<p><strong>Risk Assessment:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 33%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk Category</th>
+<th>Assessment</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Misreading</td>
+<td>Priya may not know how much the director already knows about the delay. Severity: 4, Likelihood: 3</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Resistance</td>
+<td>Director may resist acknowledging the problem. Severity: 3, Likelihood: 4</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Escalation</td>
+<td>Director may deflect blame onto Priya or other teams. Severity: 5, Likelihood: 3</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Manipulation</td>
+<td>Others may use the information to reposition themselves. Severity: 3, Likelihood: 3</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Breakdown</td>
+<td>Could damage Priya’s relationship with the director permanently. Severity: 5, Likelihood: 2</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Priority ranking</strong>: Escalation (15) &gt; Misreading (12) = Resistance (12) &gt; Breakdown (10) &gt; Manipulation (9)</p>
+<p><strong>Mitigations applied:</strong> 1. <strong>Pre-meeting data gathering</strong>: Priya has a private conversation with the director’s assistant to understand what the director already knows and how they have handled similar situations before (addresses misreading risk). 2. <strong>Own the problem first</strong>: Priya opens by taking ownership of the situation, reducing the director’s need to assign blame (addresses resistance and escalation risk). 3. <strong>Bring solutions, not just problems</strong>: Priya prepares two recovery plans, giving the director a sense of control (addresses resistance risk). 4. <strong>Frame as collective challenge</strong>: Priya emphasizes that all three teams will be affected and that solutions require collaboration (reduces escalation risk by avoiding zero-sum framing).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Complete risk assessment for the high-stakes scenario</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>assess_high_stakes_conversation <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Model inputs (simplified)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  person_model <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">identity_sensitivity =</span> <span class="fl">0.6</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">current_vulnerability =</span> <span class="fl">0.4</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">arousal =</span> <span class="fl">0.7</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">goal_alignment =</span> <span class="fl">0.3</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">model_freshness =</span> <span class="fl">0.5</span>  <span class="co"># How recently we updated our model of this person</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  situation_model <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">stakes =</span> <span class="fl">0.9</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">time_pressure =</span> <span class="fl">0.8</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">privacy =</span> <span class="fl">0.3</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">safety_net =</span> <span class="fl">0.4</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">novelty =</span> <span class="fl">0.3</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">zero_sum_frame =</span> <span class="cn">TRUE</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  relation_model <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">trust =</span> <span class="fl">0.5</span>,</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">negative_history =</span> <span class="fl">0.4</span>,</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">power_asymmetry =</span> <span class="fl">0.7</span>,</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">info_asymmetry =</span> <span class="fl">0.6</span>,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">accountability =</span> <span class="fl">0.4</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  stimulus <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">directiveness =</span> <span class="fl">0.3</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Run risk assessment</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  risks <span class="ot">&lt;-</span> <span class="fu">assess_risk_categories</span>(person_model, situation_model, </span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>                                   relation_model, stimulus)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"=== RISK ASSESSMENT ===</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (risk_name <span class="cf">in</span> <span class="fu">names</span>(risks)) {</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"%s: %.2f</span><span class="sc">\n</span><span class="st">"</span>, risk_name, risks[[risk_name]]))</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== RED FLAGS ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>  flags <span class="ot">&lt;-</span> <span class="fu">detect_red_flags</span>(person_model, situation_model, relation_model)</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== MITIGATIONS ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  mitigations <span class="ot">&lt;-</span> <span class="fu">plan_mitigations</span>(risks)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (risk_name <span class="cf">in</span> <span class="fu">names</span>(mitigations)) {</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">%s:</span><span class="sc">\n</span><span class="st">"</span>, risk_name))</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (mit <span class="cf">in</span> mitigations[[risk_name]]) {</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"  - %s</span><span class="sc">\n</span><span class="st">"</span>, mit))</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="ethical-limits-of-risk-prediction" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="ethical-limits-of-risk-prediction"><span class="header-section-number">13.7</span> Ethical Limits of Risk Prediction</h2>
+<p>Risk prediction is a powerful tool, but it carries its own risks. Three ethical concerns deserve explicit attention.</p>
+<section id="the-self-fulfilling-prophecy" class="level3" data-number="13.7.1">
+<h3 data-number="13.7.1" class="anchored" data-anchor-id="the-self-fulfilling-prophecy"><span class="header-section-number">13.7.1</span> The Self-Fulfilling Prophecy</h3>
+<p>Risk predictions can become self-fulfilling. If we predict escalation and therefore approach the conversation with defensive positioning, we may inadvertently create the very escalation we predicted <span class="citation" data-cites="merton1948self">Merton (<a href="references.html#ref-merton1948self" role="doc-biblioref">1948</a>)</span>. The prediction becomes a script that guides behavior toward the predicted outcome.</p>
+<p><strong>Mitigation</strong>: Treat risk predictions as <em>contingent forecasts</em> that depend on how we act, not as fixed futures. Explicitly distinguish between “what will happen if we do nothing” and “what could happen if we do X, Y, or Z.” Use the prediction to inform mitigation, not to justify a pessimistic approach.</p>
+</section>
+<section id="the-labeling-problem" class="level3" data-number="13.7.2">
+<h3 data-number="13.7.2" class="anchored" data-anchor-id="the-labeling-problem"><span class="header-section-number">13.7.2</span> The Labeling Problem</h3>
+<p>Risk categories can become labels that stick to people. Calling someone “high resistance” or “escalation-prone” can:</p>
+<ul>
+<li>Shape how we treat them (confirming the label)</li>
+<li>Become part of how they are described to others (spreading the label)</li>
+<li>Become part of how they see themselves (if they learn about it)</li>
+</ul>
+<p><strong>Mitigation</strong>: Use risk labels for <em>situations and interactions</em>, not for people. Say “this situation has high escalation risk given the conditions” rather than “this person is escalation-prone.” Keep risk assessments private and treat them as working hypotheses, not diagnoses.</p>
+</section>
+<section id="the-risk-of-not-acting" class="level3" data-number="13.7.3">
+<h3 data-number="13.7.3" class="anchored" data-anchor-id="the-risk-of-not-acting"><span class="header-section-number">13.7.3</span> The Risk of Not Acting</h3>
+<p>Risk prediction can become a rationale for inaction. The perfectly reasonable concern that an intervention could go badly can paralyze us into doing nothing — which is itself a choice with consequences <span class="citation" data-cites="gigerenzer2008rational">Gigerenzer (<a href="references.html#ref-gigerenzer2008rational" role="doc-biblioref">2008</a>)</span>.</p>
+<p><strong>Mitigation</strong>: Balance risk assessment with opportunity assessment. What is the risk of <em>not</em> intervening? What is the cost of the status quo? Risk prediction should inform action, not prevent it. The question is not “should I act?” but “how should I act, given the risks?”</p>
+</section>
+</section>
+<section id="summary" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">13.8</span> Summary</h2>
+<p>Risk prediction is the systematic identification of what could go wrong in an interaction. By assessing five categories of risk — misreading, resistance, escalation, manipulation, and breakdown — across three models — person, situation, and relation — we can identify red flags, prioritize risks, and design targeted mitigations. Risk prediction is not about avoiding action but about acting wisely: proceeding with eyes open, designing for resilience, and respecting the ethical boundaries of prediction itself. The goal is not zero risk — that is impossible in human interaction — but <em>managed risk</em>: risk that is anticipated, bounded, and met with preparation rather than surprise.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-amodei2016concrete" class="csl-entry" role="listitem">
+Amodei, Dario, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, and Dan Mané. 2016. <span>“Concrete Problems in AI Safety.”</span> <em>arXiv Preprint arXiv:1606.06565</em>.
+</div>
+<div id="ref-brehm1966theory" class="csl-entry" role="listitem">
+Brehm, Jack W. 1966. <em>A Theory of Psychological Reactance</em>. Academic Press.
+</div>
+<div id="ref-buss1987manipulation" class="csl-entry" role="listitem">
+Buss, David M. 1987. <span>“Selection, Evocation, and Manipulation.”</span> <em>Journal of Personality and Social Psychology</em> 53 (6): 1214–21.
+</div>
+<div id="ref-deutsch2014handbook" class="csl-entry" role="listitem">
+Deutsch, Morton, Peter T. Coleman, and Eric C. Marcus. 2014. <em>The Handbook of Conflict Resolution: Theory and Practice</em>. 3rd ed. Jossey-Bass.
+</div>
+<div id="ref-gigerenzer2008rational" class="csl-entry" role="listitem">
+Gigerenzer, Gerd. 2008. <em>Rationality for Mortals: How People Cope with Uncertainty</em>. Oxford University Press.
+</div>
+<div id="ref-hofstede2001" class="csl-entry" role="listitem">
+Hofstede, Geert. 2001. <em>Culture’s Consequences: Comparing Values, Behaviors, Institutions, and Organizations Across Nations</em>. 2nd ed. Sage Publications.
+</div>
+<div id="ref-kahan2012cultural" class="csl-entry" role="listitem">
+Kahan, Dan M. 2012. <span>“The Cultural Cognition of Risk.”</span> <em>Journal of Risk Research</em> 15 (6): 601–25.
+</div>
+<div id="ref-merton1948self" class="csl-entry" role="listitem">
+Merton, Robert K. 1948. <span>“The Self-Fulfilling Prophecy.”</span> <em>The Antioch Review</em> 8 (2): 193–210.
+</div>
+<div id="ref-monahan2001rethinking" class="csl-entry" role="listitem">
+Monahan, John, Henry J. Steadman, Eric Silver, et al. 2001. <em>Rethinking Risk Assessment: The MacArthur Study of Mental Disorder and Violence</em>. Oxford University Press.
+</div>
+<div id="ref-pruitt2003escalation" class="csl-entry" role="listitem">
+Pruitt, Dean G., and Sung Hee Kim. 2003. <em>Social Conflict: Escalation, Stalemate, and Settlement</em>. 3rd ed. McGraw-Hill.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch11-response-prediction.html" class="pagination-link" aria-label="Chapter 11 — Response Prediction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Response Prediction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch13-self-modeling.html" class="pagination-link" aria-label="Chapter 13 — Self-Modeling and Self-Shaping">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Self-Modeling and Self-Shaping</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
