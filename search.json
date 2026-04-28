@@ -74,7 +74,7 @@
     "href": "index.html#a-note-on-the-code",
     "title": "Human Modeling and Intervention Tools",
     "section": "A Note on the Code",
-    "text": "A Note on the Code\nAll code in this book is written in R, using the tidyverse for data manipulation, brms and rstan for Bayesian modeling, and custom functions developed specifically for interaction modeling. You can reproduce every figure, every calculation, and every model fit in this book using the code provided.\nLet us begin.\nNorah Jones Cambridge, Massachusetts April 2026",
+    "text": "A Note on the Code\nAll code in this book is written in R, using the tidyverse for data manipulation, brms and rstan for Bayesian modeling, and custom functions developed specifically for interaction modeling. You can reproduce every figure, every calculation, and every model fit in this book using the code provided.\nLet us begin.",
     "crumbs": [
       "Preface"
     ]
